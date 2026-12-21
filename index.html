@@ -38,7 +38,7 @@
     *::-webkit-scrollbar-track { background: transparent; }
     *::-webkit-scrollbar-thumb { background-color: rgba(183, 216, 148, 0.24); border-radius: 4px; }
 
-    /* Same official Aionios 45-degree diamond pattern + Mint & Gold atmosphere as backlog.elxpaolo.cl */
+    /* Official Aionios 45-degree diamond pattern + Mint & Gold atmosphere */
     .page-atmosphere {
       background-color: #090d14;
       background-image:
@@ -75,7 +75,154 @@
       border-bottom: 2px solid rgba(242, 211, 136, 0.72);
     }
 
-    /* Pulso Aionios — 60 FPS subtle infinite logo animation */
+    /* ============================================================
+       INTRO CINEMATIC: LEVEL UP EXP + APERTURA DE COMPUERTAS
+       ============================================================ */
+    #introStage {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .intro-gate {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 50%;
+      background-color: #090d14;
+      background-image:
+        radial-gradient(ellipse 75% 240px at 50% 100%, rgba(183, 216, 148, 0.1), transparent 72%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='none'%3E%3Cpath d='M42 0L84 42L42 84L0 42Z' stroke='%23b7d894' stroke-opacity='0.05' stroke-width='0.85'/%3E%3Cpath d='M42 36.5L47.5 42L42 47.5L36.5 42Z' stroke='%23f2d388' stroke-opacity='0.08' stroke-width='0.9'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: auto, 84px 84px;
+      transition: transform 0.68s cubic-bezier(0.76, 0, 0.24, 1);
+      will-change: transform;
+    }
+    .intro-gate-top {
+      top: 0;
+      border-bottom: 1px solid rgba(242, 211, 136, 0.35);
+    }
+    .intro-gate-bot {
+      bottom: 0;
+      border-top: 1px solid rgba(183, 216, 148, 0.35);
+      background-image:
+        radial-gradient(ellipse 75% 240px at 50% 0%, rgba(242, 211, 136, 0.08), transparent 72%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='none'%3E%3Cpath d='M42 0L84 42L42 84L0 42Z' stroke='%23b7d894' stroke-opacity='0.05' stroke-width='0.85'/%3E%3Cpath d='M42 36.5L47.5 42L42 47.5L36.5 42Z' stroke='%23f2d388' stroke-opacity='0.08' stroke-width='0.9'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    #introStage.is-opening .intro-gate-top { transform: translateY(-102%); }
+    #introStage.is-opening .intro-gate-bot { transform: translateY(102%); }
+
+    .intro-horizon {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent 0%, #b7d894 25%, #f2d388 50%, #b7d894 75%, transparent 100%);
+      box-shadow: 0 0 22px rgba(242, 211, 136, 0.85), 0 0 42px rgba(183, 216, 148, 0.55);
+      transform: translateY(-50%) scaleX(0);
+      opacity: 0;
+      z-index: 15;
+      pointer-events: none;
+    }
+    #introStage.is-burst .intro-horizon {
+      animation: horizonSlice 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes horizonSlice {
+      0%   { transform: translateY(-50%) scaleX(0); opacity: 0; }
+      35%  { transform: translateY(-50%) scaleX(1); opacity: 1; }
+      100% { transform: translateY(-50%) scaleX(1.06); opacity: 0; }
+    }
+
+    .intro-center {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease;
+    }
+    #introStage.is-opening .intro-center {
+      transform: scale(1.14) translateY(-12px);
+      opacity: 0;
+    }
+
+    /* Intro Logo SVG Parts */
+    .in-part {
+      transform-box: fill-box;
+      transform-origin: center;
+      opacity: 0;
+    }
+    .in-ghost {
+      opacity: 0.14;
+      transition: opacity 0.2s ease;
+    }
+    #introStage.is-burst .in-ghost { opacity: 0; }
+
+    @keyframes inXPop {
+      0%   { opacity: 0; transform: translateY(18px) scale(0.45); filter: brightness(2.4); }
+      55%  { opacity: 1; transform: translateY(-5px) scale(1.14); filter: brightness(1.6) drop-shadow(0 0 16px rgba(183,216,148,0.85)); }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: brightness(1) drop-shadow(0 0 10px rgba(183,216,148,0.35)); }
+    }
+    @keyframes inESlide {
+      0%   { opacity: 0; transform: translateX(-24px); }
+      70%  { opacity: 1; transform: translateX(2px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes inPSlide {
+      0%   { opacity: 0; transform: translateX(24px); }
+      70%  { opacity: 1; transform: translateX(-2px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes inTopChev {
+      0%   { opacity: 0; transform: translateY(16px) scale(0.5); }
+      65%  { opacity: 1; transform: translateY(-6px) scale(1.1); filter: drop-shadow(0 0 12px rgba(242,211,136,0.9)); }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: drop-shadow(0 0 4px rgba(242,211,136,0.4)); }
+    }
+    @keyframes inBotChev {
+      0%   { opacity: 0; transform: translateY(-16px) scale(0.5); }
+      65%  { opacity: 1; transform: translateY(6px) scale(1.1); filter: drop-shadow(0 0 12px rgba(242,211,136,0.9)); }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: drop-shadow(0 0 4px rgba(242,211,136,0.4)); }
+    }
+    @keyframes inWave {
+      0%   { opacity: 0.95; transform: scale(0.2) rotate(45deg); stroke-width: 5; }
+      100% { opacity: 0; transform: scale(1.65) rotate(45deg); stroke-width: 0.4; }
+    }
+    @keyframes inMote {
+      0%   { opacity: 0; transform: translateY(18px) scale(0.4); }
+      35%  { opacity: 1; transform: translateY(-4px) scale(1.1); }
+      100% { opacity: 0; transform: translateY(-46px) scale(0.2); }
+    }
+    @keyframes lvlBadgePop {
+      0%   { opacity: 0; transform: translateY(8px) scale(0.86); letter-spacing: 0.34em; }
+      60%  { opacity: 1; transform: translateY(-2px) scale(1.04); letter-spacing: 0.22em; }
+      100% { opacity: 1; transform: translateY(0) scale(1); letter-spacing: 0.24em; }
+    }
+
+    #introStage.is-burst .in-x   { animation: inXPop 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    #introStage.is-burst .in-e   { animation: inESlide 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards; }
+    #introStage.is-burst .in-p   { animation: inPSlide 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards; }
+    #introStage.is-burst .in-top { animation: inTopChev 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.14s forwards; }
+    #introStage.is-burst .in-bot { animation: inBotChev 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.14s forwards; }
+    #introStage.is-burst .in-wave-1 { transform-box: fill-box; transform-origin: center; animation: inWave 0.65s ease-out forwards; }
+    #introStage.is-burst .in-wave-2 { transform-box: fill-box; transform-origin: center; animation: inWave 0.72s ease-out 0.1s forwards; }
+    #introStage.is-burst .in-mote   { transform-box: fill-box; transform-origin: center; animation: inMote 0.78s ease-out forwards; }
+    #introStage.is-burst .lvl-pill  { animation: lvlBadgePop 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards; }
+
+    /* Main hub reveal choreography (fires right as gates part!) */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(18px) scale(0.985);
+      transition: opacity 0.46s cubic-bezier(0.22, 1, 0.36, 1), transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.hub-revealed .reveal-item {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Pulso Aionios — 60 FPS subtle infinite logo animation on revealed page */
     .exp-part {
       transform-box: fill-box;
       transform-origin: center;
@@ -109,13 +256,6 @@
     .anim-idle .fx-sheen  { animation: idleSheen 4.6s ease-in-out infinite; }
     .anim-idle .fx-mote   { transform-box: fill-box; transform-origin: center; animation: idleMote 4.2s ease-out infinite; }
 
-    @keyframes riseIn {
-      from { opacity: 0; transform: translateY(12px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    .anim-rise { animation: riseIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
-
-    /* Interactive link card hover sheen & border accent */
     .hub-card {
       position: relative;
       transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
@@ -125,14 +265,13 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+      #introStage { display: none !important; }
+      .reveal-item { opacity: 1 !important; transform: none !important; transition: none !important; }
       .anim-idle .part-top,
       .anim-idle .part-bot,
       .anim-idle .part-x,
       .anim-idle .fx-sheen,
-      .anim-idle .fx-mote,
-      .anim-rise {
-        animation: none !important;
-      }
+      .anim-idle .fx-mote { animation: none !important; }
     }
   </style>
 
@@ -176,22 +315,98 @@
 </head>
 <body class="page-atmosphere min-h-screen text-slate-100 selection:bg-mint/30 selection:text-mint-bright">
 
+  <!-- ============================================================
+       FULLSCREEN CINEMATIC INTRO: SOLO LOGO EXP → LEVEL UP! → APERTURA
+       ============================================================ -->
+  <div id="introStage" role="presentation" title="Toca para saltar la intro">
+    <div class="intro-gate intro-gate-top"></div>
+    <div class="intro-gate intro-gate-bot"></div>
+    <div class="intro-horizon"></div>
+
+    <div class="intro-center px-6">
+      <!-- Solo Monograma EXP (Center Hero) -->
+      <div class="relative h-40 w-40 sm:h-48 sm:w-48">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" class="h-full w-full" aria-hidden="true">
+          <!-- Shockwaves on Level Up -->
+          <rect class="in-wave-1 opacity-0" x="44" y="44" width="72" height="72" fill="none" stroke="#F2D388"/>
+          <rect class="in-wave-2 opacity-0" x="44" y="44" width="72" height="72" fill="none" stroke="#B7D894"/>
+
+          <!-- Rising Aionios Ether Motes -->
+          <polygon class="in-mote opacity-0" style="animation-delay:0.04s" points="42,102 45.5,105.5 42,109 38.5,105.5" fill="#F2D388"/>
+          <polygon class="in-mote opacity-0" style="animation-delay:0.12s" points="118,98 121.5,101.5 118,105 114.5,101.5" fill="#B7D894"/>
+          <polygon class="in-mote opacity-0" style="animation-delay:0.18s" points="64,46 67,49 64,52 61,49" fill="#E0F8C7"/>
+          <polygon class="in-mote opacity-0" style="animation-delay:0.09s" points="98,48 101.5,51.5 98,55 94.5,51.5" fill="#F2D388"/>
+          <polygon class="in-mote opacity-0" style="animation-delay:0.22s" points="80,118 83,121 80,124 77,121" fill="#B7D894"/>
+
+          <!-- Ghost blueprint while EXP charges -->
+          <g class="in-ghost" transform="translate(20,20)" fill="none" stroke="#B7D894" stroke-width="1.2">
+            <path d="M 40 23 L 60 11 L 80 23 L 60 18 Z"/>
+            <path d="M 40 97 L 60 109 L 80 97 L 60 102 Z"/>
+            <path d="M 14 32 L 35 32 L 39 41 L 17 41 L 17 55.5 L 38 55.5 L 42.5 60 L 38 64.5 L 17 64.5 L 17 79 L 39 79 L 35 88 L 14 88 L 8 82 L 8 38 Z"/>
+            <path d="M 42 32 L 53 32 L 60 47.7 L 67 32 L 78 32 L 65.5 60 L 78 88 L 67 88 L 60 72.3 L 53 88 L 42 88 L 54.5 60 Z"/>
+            <path d="M 84 32 L 106 32 L 112 38 L 112 58.5 L 106 64.5 L 93 64.5 L 93 88 L 84 88 Z"/>
+          </g>
+
+          <!-- Final solid EXP Monogram assembling on Level Up -->
+          <g transform="translate(20,20)">
+            <path class="in-part in-top" d="M 40 23 L 60 11 L 80 23 L 60 18 Z" fill="#F2D388"/>
+            <path class="in-part in-bot" d="M 40 97 L 60 109 L 80 97 L 60 102 Z" fill="#F2D388"/>
+            <path class="in-part in-e" d="M 14 32 L 35 32 L 39 41 L 17 41 L 17 55.5 L 38 55.5 L 42.5 60 L 38 64.5 L 17 64.5 L 17 79 L 39 79 L 35 88 L 14 88 L 8 82 L 8 38 Z" fill="#E0F8C7"/>
+            <path class="in-part in-x" d="M 42 32 L 53 32 L 60 47.7 L 67 32 L 78 32 L 65.5 60 L 78 88 L 67 88 L 60 72.3 L 53 88 L 42 88 L 54.5 60 Z" fill="#B7D894"/>
+            <path class="in-part in-p" fill-rule="evenodd" d="M 84 32 L 106 32 L 112 38 L 112 58.5 L 106 64.5 L 93 64.5 L 93 88 L 84 88 Z M 93 41 L 100 41 L 103 44 L 103 52.5 L 100 55.5 L 93 55.5 Z" fill="#E0F8C7"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- RPG EXP Bar + Percentage Counter -->
+      <div id="introBarWrap" class="mt-2 w-52 space-y-1.5 transition-opacity duration-200 sm:w-60">
+        <div class="flex items-center justify-between font-display text-[11px] font-bold uppercase tracking-[0.18em]">
+          <span class="text-mint">EXP</span>
+          <span id="introPct" class="tabular-nums text-gold">0%</span>
+        </div>
+        <div class="h-2 w-full overflow-hidden rounded-[3px] border border-gold/40 bg-ink/90 p-[2px]">
+          <div id="introBarFill" class="h-full w-0 rounded-[2px] bg-gradient-to-r from-mint via-mint-bright to-gold shadow-[0_0_12px_rgba(242,211,136,0.75)]"></div>
+        </div>
+      </div>
+
+      <!-- LEVEL UP! Callout -->
+      <div class="lvl-pill mt-3 inline-flex items-center gap-2 rounded-[4px] border border-gold/55 bg-gold/12 px-3.5 py-1 font-display text-xs font-bold uppercase tracking-[0.24em] text-gold opacity-0 shadow-[0_0_24px_rgba(242,211,136,0.3)]">
+        <span class="h-1.5 w-1.5 rotate-45 bg-gold"></span>
+        <span>LEVEL UP</span>
+        <span class="h-1.5 w-1.5 rotate-45 bg-gold"></span>
+      </div>
+    </div>
+
+    <span class="pointer-events-none absolute bottom-5 z-20 font-display text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-500">
+      Toca para saltar
+    </span>
+  </div>
+
+  <!-- ============================================================
+       MAIN REVEALED HUB CONTENT
+       ============================================================ -->
   <div class="mx-auto flex min-h-screen w-full max-w-[560px] flex-col px-4 pb-12 pt-5 sm:px-5 sm:pt-8">
 
     <!-- COMPACT TOP UTILITY BAR -->
-    <header class="mb-6 flex items-center justify-between gap-2">
+    <header class="reveal-item mb-6 flex items-center justify-between gap-2" style="transition-delay:40ms">
       <div class="inline-flex items-center gap-2 rounded-[5px] border border-mint/25 bg-surface/80 px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-[0.16em] text-mint-bright backdrop-blur-md">
         <span class="h-1.5 w-1.5 rotate-45 bg-gold"></span>
         <span>ELXPAOLO.CL</span>
       </div>
-      <button id="btnShareHub" type="button" class="inline-flex cursor-pointer items-center gap-1.5 rounded-[5px] border border-white/12 bg-surface/80 px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-wider text-slate-300 backdrop-blur-md transition hover:border-mint/60 hover:text-mint-bright">
-        <span class="iconify ico ico-xs" data-icon="ph:share-network-duotone"></span>
-        <span>Compartir</span>
-      </button>
+      <div class="flex items-center gap-1.5">
+        <button id="btnReplayIntro" type="button" title="Repetir animación Level Up" class="inline-flex cursor-pointer items-center gap-1 rounded-[5px] border border-gold/30 bg-gold/[0.08] px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-wider text-gold backdrop-blur-md transition hover:border-gold/70 hover:bg-gold/15">
+          <span class="iconify ico ico-xs" data-icon="ph:sparkle-duotone"></span>
+          <span>Intro</span>
+        </button>
+        <button id="btnShareHub" type="button" class="inline-flex cursor-pointer items-center gap-1.5 rounded-[5px] border border-white/12 bg-surface/80 px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-wider text-slate-300 backdrop-blur-md transition hover:border-mint/60 hover:text-mint-bright">
+          <span class="iconify ico ico-xs" data-icon="ph:share-network-duotone"></span>
+          <span>Compartir</span>
+        </button>
+      </div>
     </header>
 
     <!-- PROFILE HERO (ANIMATED MONOGRAMA EXP + VECTOR WORDMARK) -->
-    <section class="anim-rise mb-6 flex flex-col items-center text-center">
+    <section class="reveal-item mb-6 flex flex-col items-center text-center" style="transition-delay:110ms">
       <!-- Animated EXP Emblem Frame -->
       <div class="aionios-frame mb-4 grid h-24 w-24 place-items-center rounded-lg border border-mint/35 bg-[#090d14] p-2.5 shadow-[0_14px_38px_rgba(0,0,0,0.65),0_0_28px_rgba(183,216,148,0.14)] sm:h-28 sm:w-28">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" class="anim-idle h-full w-full" role="img" aria-label="Monograma EXP de ELXPAOLO">
@@ -211,7 +426,6 @@
               </g>
             </clipPath>
           </defs>
-          <!-- Subtle rising Aionios ether motes -->
           <polygon class="fx-mote" style="animation-delay:0s" points="32,92 34.5,94.5 32,97 29.5,94.5" fill="#F2D388"/>
           <polygon class="fx-mote" style="animation-delay:1.5s" points="108,86 110.5,88.5 108,91 105.5,88.5" fill="#B7D894"/>
           <polygon class="fx-mote" style="animation-delay:2.8s" points="70,38 72.5,40.5 70,43 67.5,40.5" fill="#E0F8C7"/>
@@ -261,7 +475,7 @@
     <main class="flex-1 space-y-3.5">
 
       <!-- PRIMARY 2-COLUMN HERO PLATFORMS (TWITCH + YOUTUBE) -->
-      <div class="anim-rise grid grid-cols-2 gap-3" style="animation-delay:60ms">
+      <div class="reveal-item grid grid-cols-2 gap-3" style="transition-delay:190ms">
         <a href="https://twitch.tv/elXpaolo" target="_blank" rel="noopener" class="hub-card group flex flex-col justify-between gap-3 rounded-lg border border-twitch/40 bg-gradient-to-br from-twitch/20 via-surface/95 to-surface/95 p-4 shadow-lg hover:border-twitch hover:shadow-[0_14px_30px_-8px_rgba(169,112,255,0.35)]">
           <div class="flex items-center justify-between">
             <span class="grid h-10 w-10 place-items-center rounded-md border border-twitch/40 bg-twitch/20 text-twitch transition group-hover:scale-105">
@@ -289,14 +503,13 @@
         </a>
       </div>
 
-      <!-- FEATURED LIVE ECOSYSTEM CARD: BACKLOG.ELXPAOLO.CL (Hydrates Playing Now & Counts from Public Gist!) -->
-      <a href="https://backlog.elxpaolo.cl/" target="_blank" rel="noopener" class="hub-card aionios-frame anim-rise group block rounded-lg border border-mint/35 bg-surface/92 shadow-xl hover:border-gold/75 hover:shadow-[0_18px_36px_-10px_rgba(183,216,148,0.22)]" style="animation-delay:120ms">
+      <!-- FEATURED LIVE ECOSYSTEM CARD: BACKLOG.ELXPAOLO.CL -->
+      <a href="https://backlog.elxpaolo.cl/" target="_blank" rel="noopener" class="hub-card aionios-frame reveal-item group block rounded-lg border border-mint/35 bg-surface/92 shadow-xl hover:border-gold/75 hover:shadow-[0_18px_36px_-10px_rgba(183,216,148,0.22)]" style="transition-delay:270ms">
         <div class="relative overflow-hidden rounded-[7px] p-4">
           <div id="backlogCardBg" class="pointer-events-none absolute inset-0 scale-110 bg-cover bg-center opacity-15 blur-xl saturate-150 transition-all duration-700"></div>
           <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink/95 via-ink/88 to-ink/70"></div>
 
           <div class="relative z-10 flex items-center gap-3.5">
-            <!-- Dynamic Game Cover OR EXP Badge fallback -->
             <div id="backlogThumbSlot" class="grid h-[76px] w-[58px] shrink-0 place-items-center overflow-hidden rounded-[5px] border border-mint/30 bg-[#090d14] shadow-md">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" class="h-9 w-9" aria-hidden="true">
                 <path d="M 40 23 L 60 11 L 80 23 L 60 18 Z" fill="#F2D388"/>
@@ -330,18 +543,18 @@
       </a>
 
       <!-- SECTION DIVIDER -->
-      <div class="flex items-center gap-3 pt-2" aria-hidden="true">
+      <div class="reveal-item flex items-center gap-3 pt-2" style="transition-delay:330ms" aria-hidden="true">
         <span class="font-display text-[11px] font-bold uppercase tracking-[0.16em] text-slate-500">Comunidad y Redes</span>
         <div class="h-px flex-1 bg-gradient-to-r from-white/12 to-transparent"></div>
       </div>
 
-      <!-- SOCIAL STACK (Rendered cleanly from SOCIAL_LINKS config below) -->
+      <!-- SOCIAL STACK -->
       <div id="socialStack" class="space-y-2.5"></div>
 
     </main>
 
     <!-- FOOTER -->
-    <footer class="mt-10 flex flex-col items-center gap-2 border-t border-mint/15 pt-5 text-center text-xs text-slate-500">
+    <footer class="reveal-item mt-10 flex flex-col items-center gap-2 border-t border-mint/15 pt-5 text-center text-xs text-slate-500" style="transition-delay:540ms">
       <div class="inline-flex items-center gap-2 text-slate-400">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" class="h-4 w-4 opacity-80" aria-hidden="true">
           <path d="M 40 23 L 60 11 L 80 23 L 60 18 Z" fill="#F2D388"/>
@@ -416,7 +629,7 @@
 
       // Render social stack
       $('socialStack').innerHTML = SOCIAL_LINKS.map((item, idx) => `
-        <a href="${esc(item.url)}" target="_blank" rel="noopener" class="hub-card anim-rise group flex items-center gap-3.5 rounded-lg border border-white/10 bg-surface/90 p-3.5 shadow-md ${item.hoverCls}" style="animation-delay:${180 + idx * 55}ms">
+        <a href="${esc(item.url)}" target="_blank" rel="noopener" class="hub-card reveal-item group flex items-center gap-3.5 rounded-lg border border-white/10 bg-surface/90 p-3.5 shadow-md ${item.hoverCls}" style="transition-delay:${370 + idx * 65}ms">
           <span class="grid h-11 w-11 shrink-0 place-items-center rounded-md border ${item.iconCls} transition group-hover:scale-105">
             <span class="iconify ico" data-icon="${esc(item.icon)}"></span>
           </span>
@@ -427,6 +640,114 @@
           <span class="iconify ico ico-sm shrink-0 text-slate-500 transition group-hover:translate-x-0.5 group-hover:text-mint-bright" data-icon="ph:arrow-up-right-bold"></span>
         </a>
       `).join('');
+
+      // ============================================================
+      // LEVEL UP! INTRO DIRECTOR (EXP 0→100% → BURST → GATE SPLIT)
+      // ============================================================
+      let introTimers = [];
+      let introRaf = null;
+      let introRunning = false;
+
+      function clearIntroSchedule() {
+        introTimers.forEach((t) => clearTimeout(t));
+        introTimers = [];
+        if (introRaf) {
+          cancelAnimationFrame(introRaf);
+          introRaf = null;
+        }
+      }
+
+      function finishIntroImmediate() {
+        clearIntroSchedule();
+        introRunning = false;
+        const stage = $('introStage');
+        if (stage) {
+          stage.hidden = true;
+          stage.classList.remove('is-burst', 'is-opening');
+        }
+        document.body.style.overflow = '';
+        document.body.classList.add('hub-revealed');
+      }
+
+      function playLevelUpIntro() {
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced) {
+          finishIntroImmediate();
+          return;
+        }
+
+        clearIntroSchedule();
+        introRunning = true;
+        const stage = $('introStage');
+        const barFill = $('introBarFill');
+        const pctEl = $('introPct');
+        const barWrap = $('introBarWrap');
+        if (!stage) {
+          document.body.classList.add('hub-revealed');
+          return;
+        }
+
+        // Reset clean state for replay support
+        document.body.classList.remove('hub-revealed');
+        document.body.style.overflow = 'hidden';
+        stage.hidden = false;
+        stage.classList.remove('is-burst', 'is-opening');
+        barWrap.style.opacity = '1';
+        barFill.style.width = '0%';
+        pctEl.textContent = '0%';
+        void stage.offsetWidth;
+
+        // Phase 1 (0 → 640ms): EXP bar charges 0% → 100% with RPG ease-in-out curve
+        const CHARGE_MS = 640;
+        const t0 = performance.now();
+        function stepBar(now) {
+          if (!introRunning) return;
+          const p = Math.min(1, (now - t0) / CHARGE_MS);
+          // Smooth exponential surge toward 100%
+          const eased = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+          const pct = Math.round(eased * 100);
+          barFill.style.width = `${pct}%`;
+          pctEl.textContent = `${pct}%`;
+          if (p < 1) {
+            introRaf = requestAnimationFrame(stepBar);
+          }
+        }
+        introRaf = requestAnimationFrame(stepBar);
+
+        // Phase 2 (660ms): LEVEL UP! burst (EXP logo snaps in + diamond shockwaves + ether motes)
+        introTimers.push(setTimeout(() => {
+          if (!introRunning) return;
+          barFill.style.width = '100%';
+          pctEl.textContent = '100%';
+          stage.classList.add('is-burst');
+        }, 660));
+
+        // Phase 3 (1480ms): Split gates open + stagger-reveal all hub content
+        introTimers.push(setTimeout(() => {
+          if (!introRunning) return;
+          stage.classList.add('is-opening');
+          document.body.classList.add('hub-revealed');
+        }, 1480));
+
+        // Phase 4 (2180ms): Remove intro overlay cleanly & unlock scroll
+        introTimers.push(setTimeout(() => {
+          finishIntroImmediate();
+        }, 2180));
+      }
+
+      $('introStage')?.addEventListener('click', () => {
+        if (!introRunning) return;
+        const stage = $('introStage');
+        clearIntroSchedule();
+        stage.classList.add('is-burst', 'is-opening');
+        document.body.classList.add('hub-revealed');
+        introTimers.push(setTimeout(finishIntroImmediate, 520));
+      });
+
+      $('btnReplayIntro')?.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        playLevelUpIntro();
+      });
 
       // Share button (native mobile share sheet or clipboard copy)
       $('btnShareHub').addEventListener('click', async () => {
@@ -445,7 +766,7 @@
         }
       });
 
-      // Hydrate live Backlog Spotlight (1 lightweight fetch on open, graceful fallback)
+      // Hydrate live Backlog Spotlight in parallel DURING the Level Up intro!
       async function hydrateBacklogPreview() {
         try {
           const r = await fetch(`${BACKLOG_RAW_GIST_URL}?cb=${Date.now()}`, { cache: 'no-store' });
@@ -484,7 +805,9 @@
         }
       }
 
+      // Kick off data hydration + Level Up cinematic intro simultaneously!
       hydrateBacklogPreview();
+      playLevelUpIntro();
     })();
   </script>
 </body>
