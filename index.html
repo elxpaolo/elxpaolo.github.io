@@ -244,9 +244,9 @@
     }
     @keyframes idleSheen {
       0%, 62%  { transform: translateX(-140px) skewX(-24deg); opacity: 0; }
-      72%      { opacity: 0.5; }
-      92%      { transform: translateX(180px) skewX(-24deg); opacity: 0; }
-      100%     { transform: translateX(180px) skewX(-24deg); opacity: 0; }
+      72%      { opacity: 0.45; }
+      92%      { transform: translateX(520px) skewX(-24deg); opacity: 0; }
+      100%     { transform: translateX(520px) skewX(-24deg); opacity: 0; }
     }
     @keyframes idleMote {
       0%   { opacity: 0; transform: translateY(10px) scale(0.45); }
@@ -388,75 +388,50 @@
   <!-- ============================================================
        MAIN REVEALED HUB CONTENT
        ============================================================ -->
-  <div class="mx-auto flex min-h-screen w-full max-w-[560px] flex-col px-4 pb-12 pt-5 sm:px-5 sm:pt-8">
+  <div class="mx-auto flex min-h-screen w-full max-w-[560px] flex-col justify-center px-4 py-8 sm:px-5 sm:py-10">
 
-    <!-- COMPACT TOP UTILITY BAR -->
-    <header class="reveal-item mb-6 flex items-center justify-between gap-2" style="transition-delay:40ms">
-      <div class="inline-flex items-center gap-2 rounded-[5px] border border-mint/25 bg-surface/80 px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-[0.16em] text-mint-bright backdrop-blur-md">
-        <span class="h-1.5 w-1.5 rotate-45 bg-gold"></span>
-        <span>ELXPAOLO.CL</span>
-      </div>
-      <div class="flex items-center gap-1.5">
-        <button id="btnReplayIntro" type="button" title="Repetir animación Level Up" class="inline-flex cursor-pointer items-center gap-1 rounded-[5px] border border-gold/30 bg-gold/[0.08] px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-wider text-gold backdrop-blur-md transition hover:border-gold/70 hover:bg-gold/15">
-          <span class="iconify ico ico-xs" data-icon="ph:sparkle-duotone"></span>
-          <span>Intro</span>
-        </button>
-        <button id="btnShareHub" type="button" class="inline-flex cursor-pointer items-center gap-1.5 rounded-[5px] border border-white/12 bg-surface/80 px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-wider text-slate-300 backdrop-blur-md transition hover:border-mint/60 hover:text-mint-bright">
-          <span class="iconify ico ico-xs" data-icon="ph:share-network-duotone"></span>
-          <span>Compartir</span>
-        </button>
-      </div>
-    </header>
-
-    <!-- PROFILE HERO (ANIMATED MONOGRAMA EXP + VECTOR WORDMARK) -->
-    <section class="reveal-item mb-6 flex flex-col items-center text-center" style="transition-delay:110ms">
-      <!-- Animated EXP Emblem Frame -->
-      <div class="aionios-frame mb-4 grid h-24 w-24 place-items-center rounded-lg border border-mint/35 bg-[#090d14] p-2.5 shadow-[0_14px_38px_rgba(0,0,0,0.65),0_0_28px_rgba(183,216,148,0.14)] sm:h-28 sm:w-28">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" class="anim-idle h-full w-full" role="img" aria-label="Monograma EXP de ELXPAOLO">
+    <!-- PROFILE HERO (UNIFIED HORIZONTAL LOGO EXP ELXPAOLO) -->
+    <section class="reveal-item mb-7 flex flex-col items-center text-center" style="transition-delay:60ms">
+      <h1 class="mb-3 flex items-center justify-center">
+        <span class="sr-only">ELXPAOLO</span>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 464 120" class="anim-idle h-12 w-auto max-w-full sm:h-14" role="img" aria-label="ELXPAOLO">
           <defs>
             <linearGradient id="hubSheen" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-              <stop offset="50%" stop-color="#ffffff" stop-opacity="0.8"/>
+              <stop offset="50%" stop-color="#ffffff" stop-opacity="0.75"/>
               <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
             </linearGradient>
             <clipPath id="hubClip">
-              <g transform="translate(10,10)">
+              <g transform="translate(8,0)">
                 <path d="M 40 23 L 60 11 L 80 23 L 60 18 Z"/>
                 <path d="M 40 97 L 60 109 L 80 97 L 60 102 Z"/>
                 <path d="M 14 32 L 35 32 L 39 41 L 17 41 L 17 55.5 L 38 55.5 L 42.5 60 L 38 64.5 L 17 64.5 L 17 79 L 39 79 L 35 88 L 14 88 L 8 82 L 8 38 Z"/>
                 <path d="M 42 32 L 53 32 L 60 47.7 L 67 32 L 78 32 L 65.5 60 L 78 88 L 67 88 L 60 72.3 L 53 88 L 42 88 L 54.5 60 Z"/>
                 <path fill-rule="evenodd" d="M 84 32 L 106 32 L 112 38 L 112 58.5 L 106 64.5 L 93 64.5 L 93 88 L 84 88 Z M 93 41 L 100 41 L 103 44 L 103 52.5 L 100 55.5 L 93 55.5 Z"/>
               </g>
+              <rect x="144" y="34" width="312" height="52"/>
             </clipPath>
           </defs>
-          <polygon class="fx-mote" style="animation-delay:0s" points="32,92 34.5,94.5 32,97 29.5,94.5" fill="#F2D388"/>
-          <polygon class="fx-mote" style="animation-delay:1.5s" points="108,86 110.5,88.5 108,91 105.5,88.5" fill="#B7D894"/>
-          <polygon class="fx-mote" style="animation-delay:2.8s" points="70,38 72.5,40.5 70,43 67.5,40.5" fill="#E0F8C7"/>
-          <g transform="translate(10,10)">
+          <g transform="translate(8,0)">
             <path class="exp-part part-top" d="M 40 23 L 60 11 L 80 23 L 60 18 Z" fill="#F2D388"/>
             <path class="exp-part part-bot" d="M 40 97 L 60 109 L 80 97 L 60 102 Z" fill="#F2D388"/>
             <path class="exp-part part-e" d="M 14 32 L 35 32 L 39 41 L 17 41 L 17 55.5 L 38 55.5 L 42.5 60 L 38 64.5 L 17 64.5 L 17 79 L 39 79 L 35 88 L 14 88 L 8 82 L 8 38 Z" fill="#E0F8C7"/>
             <path class="exp-part part-x" d="M 42 32 L 53 32 L 60 47.7 L 67 32 L 78 32 L 65.5 60 L 78 88 L 67 88 L 60 72.3 L 53 88 L 42 88 L 54.5 60 Z" fill="#B7D894"/>
             <path class="exp-part part-p" fill-rule="evenodd" d="M 84 32 L 106 32 L 112 38 L 112 58.5 L 106 64.5 L 93 64.5 L 93 88 L 84 88 Z M 93 41 L 100 41 L 103 44 L 103 52.5 L 100 55.5 L 93 55.5 Z" fill="#E0F8C7"/>
           </g>
-          <g clip-path="url(#hubClip)">
-            <rect class="fx-sheen" x="0" y="0" width="38" height="140" fill="url(#hubSheen)" pointer-events="none"/>
+          <g transform="translate(144,36)">
+            <path d="M 6 0 L 30 0 L 30 8 L 8 8 L 8 20 L 27 20 L 27 28 L 8 28 L 8 40 L 30 40 L 30 48 L 6 48 L 0 42 L 0 6 Z" fill="#E0F8C7"/>
+            <path transform="translate(39,0)" d="M 0 0 L 8 0 L 8 40 L 28 40 L 28 48 L 6 48 L 0 42 Z" fill="#E0F8C7"/>
+            <path transform="translate(74,0)" d="M 0 0 L 9.5 0 L 17 15 L 24.5 0 L 34 0 L 22 24 L 34 48 L 24.5 48 L 17 33 L 9.5 48 L 0 48 L 12 24 Z" fill="#B7D894"/>
+            <path transform="translate(118,0)" fill-rule="evenodd" d="M 0 0 L 24 0 L 30 6 L 30 23 L 24 29 L 8 29 L 8 48 L 0 48 Z M 8 8 L 20 8 L 22 10 L 22 19 L 20 21 L 8 21 Z" fill="#E0F8C7"/>
+            <path transform="translate(155,0)" fill-rule="evenodd" d="M 7 0 L 25 0 L 32 7 L 32 48 L 24 48 L 24 31 L 8 31 L 8 48 L 0 48 L 0 7 Z M 10 8 L 22 8 L 24 10 L 24 23 L 8 23 L 8 10 Z" fill="#E0F8C7"/>
+            <path transform="translate(196,0)" fill-rule="evenodd" d="M 7 0 L 25 0 L 32 7 L 32 41 L 25 48 L 7 48 L 0 41 L 0 7 Z M 10 8 L 22 8 L 24 10 L 24 38 L 22 40 L 10 40 L 8 38 L 8 10 Z" fill="#E0F8C7"/>
+            <path transform="translate(237,0)" d="M 0 0 L 8 0 L 8 40 L 28 40 L 28 48 L 6 48 L 0 42 Z" fill="#E0F8C7"/>
+            <path transform="translate(273,0)" fill-rule="evenodd" d="M 7 0 L 25 0 L 32 7 L 32 41 L 25 48 L 7 48 L 0 41 L 0 7 Z M 10 8 L 22 8 L 24 10 L 24 38 L 22 40 L 10 40 L 8 38 L 8 10 Z" fill="#E0F8C7"/>
           </g>
-        </svg>
-      </div>
-
-      <!-- Pure Vector Wordmark ELXPAOLO -->
-      <h1 class="mb-2 flex items-center justify-center">
-        <span class="sr-only">ELXPAOLO</span>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 305 48" class="h-6 w-auto sm:h-7" aria-hidden="true">
-          <path d="M 6 0 L 30 0 L 30 8 L 8 8 L 8 20 L 27 20 L 27 28 L 8 28 L 8 40 L 30 40 L 30 48 L 6 48 L 0 42 L 0 6 Z" fill="#E0F8C7"/>
-          <path transform="translate(39,0)" d="M 0 0 L 8 0 L 8 40 L 28 40 L 28 48 L 6 48 L 0 42 Z" fill="#E0F8C7"/>
-          <path transform="translate(74,0)" d="M 0 0 L 9.5 0 L 17 15 L 24.5 0 L 34 0 L 22 24 L 34 48 L 24.5 48 L 17 33 L 9.5 48 L 0 48 L 12 24 Z" fill="#B7D894"/>
-          <path transform="translate(118,0)" fill-rule="evenodd" d="M 0 0 L 24 0 L 30 6 L 30 23 L 24 29 L 8 29 L 8 48 L 0 48 Z M 8 8 L 20 8 L 22 10 L 22 19 L 20 21 L 8 21 Z" fill="#E0F8C7"/>
-          <path transform="translate(155,0)" fill-rule="evenodd" d="M 7 0 L 25 0 L 32 7 L 32 48 L 24 48 L 24 31 L 8 31 L 8 48 L 0 48 L 0 7 Z M 10 8 L 22 8 L 24 10 L 24 23 L 8 23 L 8 10 Z" fill="#E0F8C7"/>
-          <path transform="translate(196,0)" fill-rule="evenodd" d="M 7 0 L 25 0 L 32 7 L 32 41 L 25 48 L 7 48 L 0 41 L 0 7 Z M 10 8 L 22 8 L 24 10 L 24 38 L 22 40 L 10 40 L 8 38 L 8 10 Z" fill="#E0F8C7"/>
-          <path transform="translate(237,0)" d="M 0 0 L 8 0 L 8 40 L 28 40 L 28 48 L 6 48 L 0 42 Z" fill="#E0F8C7"/>
-          <path transform="translate(273,0)" fill-rule="evenodd" d="M 7 0 L 25 0 L 32 7 L 32 41 L 25 48 L 7 48 L 0 41 L 0 7 Z M 10 8 L 22 8 L 24 10 L 24 38 L 22 40 L 10 40 L 8 38 L 8 10 Z" fill="#E0F8C7"/>
+          <g clip-path="url(#hubClip)">
+            <rect class="fx-sheen" x="0" y="0" width="44" height="120" fill="url(#hubSheen)" pointer-events="none"/>
+          </g>
         </svg>
       </h1>
 
@@ -557,7 +532,7 @@
     </main>
 
     <!-- FOOTER -->
-    <footer class="reveal-item mt-10 flex flex-col items-center gap-2 border-t border-mint/15 pt-5 text-center text-xs text-slate-500" style="transition-delay:540ms">
+    <footer class="reveal-item mt-9 flex flex-col items-center gap-2 border-t border-mint/15 pt-5 text-center text-xs text-slate-500" style="transition-delay:480ms">
       <div class="inline-flex items-center gap-2 text-slate-400">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" class="h-4 w-4 opacity-80" aria-hidden="true">
           <path d="M 40 23 L 60 11 L 80 23 L 60 18 Z" fill="#F2D388"/>
@@ -573,9 +548,6 @@
     </footer>
 
   </div>
-
-  <!-- TOAST -->
-  <div id="hubToast" role="status" aria-live="polite" class="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-md border border-mint/45 bg-[#101622]/96 px-4 py-2 font-display text-xs font-bold tracking-wide text-mint-bright opacity-0 shadow-2xl backdrop-blur-md transition duration-200"></div>
 
   <script>
     (() => {
@@ -616,23 +588,9 @@
       const $ = (id) => document.getElementById(id);
       const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-      let toastTimer = null;
-      function showToast(msg) {
-        const el = $('hubToast');
-        if (!el) return;
-        el.textContent = msg;
-        el.classList.remove('opacity-0', 'translate-y-4');
-        el.classList.add('opacity-100', 'translate-y-0');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          el.classList.add('opacity-0', 'translate-y-4');
-          el.classList.remove('opacity-100', 'translate-y-0');
-        }, 2200);
-      }
-
       // Render social stack
       $('socialStack').innerHTML = SOCIAL_LINKS.map((item, idx) => `
-        <a href="${esc(item.url)}" target="_blank" rel="noopener" class="hub-card reveal-item group flex items-center gap-3.5 rounded-lg border border-white/10 bg-surface/90 p-3.5 shadow-md ${item.hoverCls}" style="transition-delay:${370 + idx * 65}ms">
+        <a href="${esc(item.url)}" target="_blank" rel="noopener" class="hub-card reveal-item group flex items-center gap-3.5 rounded-lg border border-white/10 bg-surface/90 p-3.5 shadow-md ${item.hoverCls}" style="transition-delay:${340 + idx * 65}ms">
           <span class="grid h-11 w-11 shrink-0 place-items-center rounded-md border ${item.iconCls} transition group-hover:scale-105">
             <span class="iconify ico" data-icon="${esc(item.icon)}"></span>
           </span>
@@ -690,7 +648,6 @@
           return;
         }
 
-        // Reset clean state for replay support
         document.body.classList.remove('hub-revealed');
         document.body.style.overflow = 'hidden';
         stage.hidden = false;
@@ -700,13 +657,11 @@
         pctEl.textContent = '0%';
         void stage.offsetWidth;
 
-        // Phase 1 (0 → 640ms): EXP bar charges 0% → 100% with RPG ease-in-out curve
         const CHARGE_MS = 640;
         const t0 = performance.now();
         function stepBar(now) {
           if (!introRunning) return;
           const p = Math.min(1, (now - t0) / CHARGE_MS);
-          // Smooth exponential surge toward 100%
           const eased = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
           const pct = Math.round(eased * 100);
           barFill.style.width = `${pct}%`;
@@ -717,7 +672,6 @@
         }
         introRaf = requestAnimationFrame(stepBar);
 
-        // Phase 2 (660ms): LEVEL UP! burst (EXP logo snaps in + diamond shockwaves + ether motes)
         introTimers.push(setTimeout(() => {
           if (!introRunning) return;
           barFill.style.width = '100%';
@@ -725,14 +679,12 @@
           stage.classList.add('is-burst');
         }, 660));
 
-        // Phase 3 (1480ms): Split gates open + stagger-reveal all hub content
         introTimers.push(setTimeout(() => {
           if (!introRunning) return;
           stage.classList.add('is-opening');
           document.body.classList.add('hub-revealed');
         }, 1480));
 
-        // Phase 4 (2180ms): Remove intro overlay cleanly & unlock scroll
         introTimers.push(setTimeout(() => {
           finishIntroImmediate();
         }, 2180));
@@ -745,28 +697,6 @@
         stage.classList.add('is-burst', 'is-opening');
         document.body.classList.add('hub-revealed');
         introTimers.push(setTimeout(finishIntroImmediate, 520));
-      });
-
-      $('btnReplayIntro')?.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'instant' });
-        playLevelUpIntro();
-      });
-
-      // Share button (native mobile share sheet or clipboard copy)
-      $('btnShareHub').addEventListener('click', async () => {
-        const shareUrl = 'https://elxpaolo.cl/';
-        if (navigator.share) {
-          try {
-            await navigator.share({ title: 'ELXPAOLO', text: 'Directos, YouTube y Catálogo de ELXPAOLO', url: shareUrl });
-            return;
-          } catch {}
-        }
-        try {
-          await navigator.clipboard.writeText(shareUrl);
-          showToast('✓ Enlace elxpaolo.cl copiado');
-        } catch {
-          showToast('elxpaolo.cl');
-        }
       });
 
       // Hydrate live Backlog Spotlight in parallel DURING the Level Up intro!
