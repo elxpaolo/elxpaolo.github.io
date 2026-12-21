@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ELXPAOLO — Redes, Directos y Catálogo</title>
+  <meta name="description" content="Portal oficial de ELXPAOLO: directos en Twitch, series completas en YouTube, catálogo interactivo de juegos, Discord, TikTok e Instagram.">
+  <meta name="theme-color" content="#090d14">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-180x180.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ELXPAOLO">
+  <meta property="og:url" content="https://elxpaolo.cl/">
+  <meta property="og:title" content="ELXPAOLO — Redes, Directos y Catálogo">
+  <meta property="og:description" content="Directos de JRPGs, indies y retro en Twitch, series completas en YouTube y backlog elegido por la comunidad.">
+  <meta property="og:image" content="https://elxpaolo.cl/og-avatar.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ELXPAOLO — Redes, Directos y Catálogo">
+  <meta name="twitter:description" content="Todas las redes oficiales, directos y catálogo interactivo de ELXPAOLO.">
+  <meta name="twitter:image" content="https://elxpaolo.cl/og-avatar.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@iconify/iconify@3.1.1/dist/iconify.min.js"></script>
+
+  <style>
+    html {
+      color-scheme: dark;
+    }
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(183, 216, 148, 0.28) transparent;
+    }
+    *::-webkit-scrollbar { width: 7px; height: 7px; }
+    *::-webkit-scrollbar-track { background: transparent; }
+    *::-webkit-scrollbar-thumb { background-color: rgba(183, 216, 148, 0.24); border-radius: 4px; }
+
+    /* Same official Aionios 45-degree diamond pattern + Mint & Gold atmosphere as backlog.elxpaolo.cl */
+    .page-atmosphere {
+      background-color: #090d14;
+      background-image:
+        radial-gradient(ellipse 85% 420px at 50% -90px, rgba(183, 216, 148, 0.14), transparent 72%),
+        radial-gradient(ellipse 55% 360px at 90% 10%, rgba(242, 211, 136, 0.09), transparent 68%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='none'%3E%3Cpath d='M42 0L84 42L42 84L0 42Z' stroke='%23b7d894' stroke-opacity='0.045' stroke-width='0.85'/%3E%3Cpath d='M42 36.5L47.5 42L42 47.5L36.5 42Z' stroke='%23f2d388' stroke-opacity='0.075' stroke-width='0.9'/%3E%3Cpath d='M0 -3L3 0L0 3L-3 0Z M84 -3L87 0L84 3L81 0Z M0 81L3 84L0 87L-3 84Z M84 81L87 84L84 87L81 84Z' fill='%23b7d894' fill-opacity='0.07'/%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: no-repeat, no-repeat, repeat;
+      background-size: auto, auto, 84px 84px;
+    }
+
+    /* Official Aionios corner brackets */
+    .aionios-frame {
+      position: relative;
+    }
+    .aionios-frame::before,
+    .aionios-frame::after {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      pointer-events: none;
+      z-index: 20;
+    }
+    .aionios-frame::before {
+      top: -1px;
+      left: -1px;
+      border-top: 2px solid rgba(183, 216, 148, 0.72);
+      border-left: 2px solid rgba(183, 216, 148, 0.72);
+    }
+    .aionios-frame::after {
+      right: -1px;
+      bottom: -1px;
+      border-right: 2px solid rgba(242, 211, 136, 0.72);
+      border-bottom: 2px solid rgba(242, 211, 136, 0.72);
+    }
+
+    /* Pulso Aionios — 60 FPS subtle infinite logo animation */
+    .exp-part {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    @keyframes idleTop {
+      0%, 100% { transform: translateY(0px); }
+      50%      { transform: translateY(-3px); }
+    }
+    @keyframes idleBot {
+      0%, 100% { transform: translateY(0px); }
+      50%      { transform: translateY(3px); }
+    }
+    @keyframes idleXGlow {
+      0%, 100% { filter: drop-shadow(0 0 0px rgba(183, 216, 148, 0)); }
+      50%      { filter: drop-shadow(0 0 8px rgba(183, 216, 148, 0.55)); }
+    }
+    @keyframes idleSheen {
+      0%, 62%  { transform: translateX(-140px) skewX(-24deg); opacity: 0; }
+      72%      { opacity: 0.5; }
+      92%      { transform: translateX(180px) skewX(-24deg); opacity: 0; }
+      100%     { transform: translateX(180px) skewX(-24deg); opacity: 0; }
+    }
+    @keyframes idleMote {
+      0%   { opacity: 0; transform: translateY(10px) scale(0.45); }
+      35%  { opacity: 0.75; transform: translateY(-2px) scale(1); }
+      100% { opacity: 0; transform: translateY(-20px) scale(0.25); }
+    }
+    .anim-idle .part-top  { animation: idleTop 4.2s ease-in-out infinite; }
+    .anim-idle .part-bot  { animation: idleBot 4.2s ease-in-out infinite; }
+    .anim-idle .part-x    { animation: idleXGlow 4.2s ease-in-out infinite; }
+    .anim-idle .fx-sheen  { animation: idleSheen 4.6s ease-in-out infinite; }
+    .anim-idle .fx-mote   { transform-box: fill-box; transform-origin: center; animation: idleMote 4.2s ease-out infinite; }
+
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .anim-rise { animation: riseIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+
+    /* Interactive link card hover sheen & border accent */
+    .hub-card {
+      position: relative;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .hub-card:hover {
+      transform: translateY(-2px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-idle .part-top,
+      .anim-idle .part-bot,
+      .anim-idle .part-x,
+      .anim-idle .fx-sheen,
+      .anim-idle .fx-mote,
+      .anim-rise {
+        animation: none !important;
+      }
+    }
+  </style>
+
+  <style type="text/tailwindcss">
+    @theme {
+      --font-display: "Chakra Petch", system-ui, sans-serif;
+      --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+      --color-ink: #090d14;
+      --color-surface: #101622;
+      --color-elevated: #182132;
+      --color-slatebrand: #202734;
+      --color-mint: #b7d894;
+      --color-mint-bright: #e0f8c7;
+      --color-gold: #f2d388;
+      --color-twitch: #a970ff;
+      --color-yt: #ef4444;
+      --color-discord: #5865f2;
+      --color-tiktok: #25f4ee;
+      --color-instagram: #f472b6;
+    }
+
+    @layer base {
+      [hidden] { display: none !important; }
+      body {
+        font-family: var(--font-sans);
+        background-color: var(--color-ink);
+        color: #f1f5f9;
+        -webkit-font-smoothing: antialiased;
+      }
+    }
+
+    .ico {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+    .ico-sm { width: 15px; height: 15px; }
+    .ico-xs { width: 13px; height: 13px; }
+  </style>
+</head>
+<body class="page-atmosphere min-h-screen text-slate-100 selection:bg-mint/30 selection:text-mint-bright">
+
+  <div class="mx-auto flex min-h-screen w-full max-w-[560px] flex-col px-4 pb-12 pt-5 sm:px-5 sm:pt-8">
+
+    <!-- COMPACT TOP UTILITY BAR -->
+    <header class="mb-6 flex items-center justify-between gap-2">
+      <div class="inline-flex items-center gap-2 rounded-[5px] border border-mint/25 bg-surface/80 px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-[0.16em] text-mint-bright backdrop-blur-md">
+        <span class="h-1.5 w-1.5 rotate-45 bg-gold"></span>
+        <span>ELXPAOLO.CL</span>
+      </div>
+      <button id="btnShareHub" type="button" class="inline-flex cursor-pointer items-center gap-1.5 rounded-[5px] border border-white/12 bg-surface/80 px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-wider text-slate-300 backdrop-blur-md transition hover:border-mint/60 hover:text-mint-bright">
+        <span class="iconify ico ico-xs" data-icon="ph:share-network-duotone"></span>
+        <span>Compartir</span>
+      </button>
+    </header>
+
+    <!-- PROFILE HERO (ANIMATED MONOGRAMA EXP + VECTOR WORDMARK) -->
+    <section class="anim-rise mb-6 flex flex-col items-center text-center">
+      <!-- Animated EXP Emblem Frame -->
+      <div class="aionios-frame mb-4 grid h-24 w-24 place-items-center rounded-lg border border-mint/35 bg-[#090d14] p-2.5 shadow-[0_14px_38px_rgba(0,0,0,0.65),0_0_28px_rgba(183,216,148,0.14)] sm:h-28 sm:w-28">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" class="anim-idle h-full w-full" role="img" aria-label="Monograma EXP de ELXPAOLO">
+          <defs>
+            <linearGradient id="hubSheen" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+              <stop offset="50%" stop-color="#ffffff" stop-opacity="0.8"/>
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+            </linearGradient>
+            <clipPath id="hubClip">
+              <g transform="translate(10,10)">
+                <path d="M 40 23 L 60 11 L 80 23 L 60 18 Z"/>
+                <path d="M 40 97 L 60 109 L 80 97 L 60 102 Z"/>
+                <path d="M 14 32 L 35 32 L 39 41 L 17 41 L 17 55.5 L 38 55.5 L 42.5 60 L 38 64.5 L 17 64.5 L 17 79 L 39 79 L 35 88 L 14 88 L 8 82 L 8 38 Z"/>
+                <path d="M 42 32 L 53 32 L 60 47.7 L 67 32 L 78 32 L 65.5 60 L 78 88 L 67 88 L 60 72.3 L 53 88 L 42 88 L 54.5 60 Z"/>
+                <path fill-rule="evenodd" d="M 84 32 L 106 32 L 112 38 L 112 58.5 L 106 64.5 L 93 64.5 L 93 88 L 84 88 Z M 93 41 L 100 41 L 103 44 L 103 52.5 L 100 55.5 L 93 55.5 Z"/>
+              </g>
+            </clipPath>
+          </defs>
+          <!-- Subtle rising Aionios ether motes -->
+          <polygon class="fx-mote" style="animation-delay:0s" points="32,92 34.5,94.5 32,97 29.5,94.5" fill="#F2D388"/>
+          <polygon class="fx-mote" style="animation-delay:1.5s" points="108,86 110.5,88.5 108,91 105.5,88.5" fill="#B7D894"/>
+          <polygon class="fx-mote" style="animation-delay:2.8s" points="70,38 72.5,40.5 70,43 67.5,40.5" fill="#E0F8C7"/>
+          <g transform="translate(10,10)">
+            <path class="exp-part part-top" d="M 40 23 L 60 11 L 80 23 L 60 18 Z" fill="#F2D388"/>
+            <path class="exp-part part-bot" d="M 40 97 L 60 109 L 80 97 L 60 102 Z" fill="#F2D388"/>
+            <path class="exp-part part-e" d="M 14 32 L 35 32 L 39 41 L 17 41 L 17 55.5 L 38 55.5 L 42.5 60 L 38 64.5 L 17 64.5 L 17 79 L 39 79 L 35 88 L 14 88 L 8 82 L 8 38 Z" fill="#E0F8C7"/>
+            <path class="exp-part part-x" d="M 42 32 L 53 32 L 60 47.7 L 67 32 L 78 32 L 65.5 60 L 78 88 L 67 88 L 60 72.3 L 53 88 L 42 88 L 54.5 60 Z" fill="#B7D894"/>
+            <path class="exp-part part-p" fill-rule="evenodd" d="M 84 32 L 106 32 L 112 38 L 112 58.5 L 106 64.5 L 93 64.5 L 93 88 L 84 88 Z M 93 41 L 100 41 L 103 44 L 103 52.5 L 100 55.5 L 93 55.5 Z" fill="#E0F8C7"/>
+          </g>
+          <g clip-path="url(#hubClip)">
+            <rect class="fx-sheen" x="0" y="0" width="38" height="140" fill="url(#hubSheen)" pointer-events="none"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Pure Vector Wordmark ELXPAOLO -->
+      <h1 class="mb-2 flex items-center justify-center">
+        <span class="sr-only">ELXPAOLO</span>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 305 48" class="h-6 w-auto sm:h-7" aria-hidden="true">
+          <path d="M 6 0 L 30 0 L 30 8 L 8 8 L 8 20 L 27 20 L 27 28 L 8 28 L 8 40 L 30 40 L 30 48 L 6 48 L 0 42 L 0 6 Z" fill="#E0F8C7"/>
+          <path transform="translate(39,0)" d="M 0 0 L 8 0 L 8 40 L 28 40 L 28 48 L 6 48 L 0 42 Z" fill="#E0F8C7"/>
+          <path transform="translate(74,0)" d="M 0 0 L 9.5 0 L 17 15 L 24.5 0 L 34 0 L 22 24 L 34 48 L 24.5 48 L 17 33 L 9.5 48 L 0 48 L 12 24 Z" fill="#B7D894"/>
+          <path transform="translate(118,0)" fill-rule="evenodd" d="M 0 0 L 24 0 L 30 6 L 30 23 L 24 29 L 8 29 L 8 48 L 0 48 Z M 8 8 L 20 8 L 22 10 L 22 19 L 20 21 L 8 21 Z" fill="#E0F8C7"/>
+          <path transform="translate(155,0)" fill-rule="evenodd" d="M 7 0 L 25 0 L 32 7 L 32 48 L 24 48 L 24 31 L 8 31 L 8 48 L 0 48 L 0 7 Z M 10 8 L 22 8 L 24 10 L 24 23 L 8 23 L 8 10 Z" fill="#E0F8C7"/>
+          <path transform="translate(196,0)" fill-rule="evenodd" d="M 7 0 L 25 0 L 32 7 L 32 41 L 25 48 L 7 48 L 0 41 L 0 7 Z M 10 8 L 22 8 L 24 10 L 24 38 L 22 40 L 10 40 L 8 38 L 8 10 Z" fill="#E0F8C7"/>
+          <path transform="translate(237,0)" d="M 0 0 L 8 0 L 8 40 L 28 40 L 28 48 L 6 48 L 0 42 Z" fill="#E0F8C7"/>
+          <path transform="translate(273,0)" fill-rule="evenodd" d="M 7 0 L 25 0 L 32 7 L 32 41 L 25 48 L 7 48 L 0 41 L 0 7 Z M 10 8 L 22 8 L 24 10 L 24 38 L 22 40 L 10 40 L 8 38 L 8 10 Z" fill="#E0F8C7"/>
+        </svg>
+      </h1>
+
+      <!-- Aionios Diamond Ornament -->
+      <div class="mb-3 flex items-center justify-center gap-2" aria-hidden="true">
+        <span class="h-px w-8 bg-gradient-to-l from-gold/60 to-transparent"></span>
+        <span class="h-1.5 w-1.5 rotate-45 border border-mint/70"></span>
+        <span class="h-1.5 w-1.5 rotate-45 bg-gold"></span>
+        <span class="h-1.5 w-1.5 rotate-45 border border-mint/70"></span>
+        <span class="h-px w-8 bg-gradient-to-r from-gold/60 to-transparent"></span>
+      </div>
+
+      <p class="max-w-md text-sm leading-relaxed text-slate-300">
+        Directos de <strong class="font-semibold text-mint-bright">JRPGs, indies y clásicos retro</strong> en Twitch · Series completas en YouTube y backlog elegido por la comunidad.
+      </p>
+    </section>
+
+    <!-- MAIN CONTENT STACK -->
+    <main class="flex-1 space-y-3.5">
+
+      <!-- PRIMARY 2-COLUMN HERO PLATFORMS (TWITCH + YOUTUBE) -->
+      <div class="anim-rise grid grid-cols-2 gap-3" style="animation-delay:60ms">
+        <a href="https://twitch.tv/elXpaolo" target="_blank" rel="noopener" class="hub-card group flex flex-col justify-between gap-3 rounded-lg border border-twitch/40 bg-gradient-to-br from-twitch/20 via-surface/95 to-surface/95 p-4 shadow-lg hover:border-twitch hover:shadow-[0_14px_30px_-8px_rgba(169,112,255,0.35)]">
+          <div class="flex items-center justify-between">
+            <span class="grid h-10 w-10 place-items-center rounded-md border border-twitch/40 bg-twitch/20 text-twitch transition group-hover:scale-105">
+              <span class="iconify ico" data-icon="simple-icons:twitch"></span>
+            </span>
+            <span class="iconify ico ico-xs text-slate-400 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" data-icon="ph:arrow-up-right-bold"></span>
+          </div>
+          <div>
+            <div class="font-display text-base font-bold uppercase tracking-wide text-white">Twitch</div>
+            <div class="mt-0.5 text-xs text-slate-400">Directos y canjes</div>
+          </div>
+        </a>
+
+        <a href="https://youtube.com/@elXpaolo" target="_blank" rel="noopener" class="hub-card group flex flex-col justify-between gap-3 rounded-lg border border-yt/40 bg-gradient-to-br from-yt/20 via-surface/95 to-surface/95 p-4 shadow-lg hover:border-yt hover:shadow-[0_14px_30px_-8px_rgba(239,68,68,0.35)]">
+          <div class="flex items-center justify-between">
+            <span class="grid h-10 w-10 place-items-center rounded-md border border-yt/40 bg-yt/20 text-yt transition group-hover:scale-105">
+              <span class="iconify ico" data-icon="simple-icons:youtube"></span>
+            </span>
+            <span class="iconify ico ico-xs text-slate-400 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" data-icon="ph:arrow-up-right-bold"></span>
+          </div>
+          <div>
+            <div class="font-display text-base font-bold uppercase tracking-wide text-white">YouTube</div>
+            <div class="mt-0.5 text-xs text-slate-400">Series completas</div>
+          </div>
+        </a>
+      </div>
+
+      <!-- FEATURED LIVE ECOSYSTEM CARD: BACKLOG.ELXPAOLO.CL (Hydrates Playing Now & Counts from Public Gist!) -->
+      <a href="https://backlog.elxpaolo.cl/" target="_blank" rel="noopener" class="hub-card aionios-frame anim-rise group block rounded-lg border border-mint/35 bg-surface/92 shadow-xl hover:border-gold/75 hover:shadow-[0_18px_36px_-10px_rgba(183,216,148,0.22)]" style="animation-delay:120ms">
+        <div class="relative overflow-hidden rounded-[7px] p-4">
+          <div id="backlogCardBg" class="pointer-events-none absolute inset-0 scale-110 bg-cover bg-center opacity-15 blur-xl saturate-150 transition-all duration-700"></div>
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink/95 via-ink/88 to-ink/70"></div>
+
+          <div class="relative z-10 flex items-center gap-3.5">
+            <!-- Dynamic Game Cover OR EXP Badge fallback -->
+            <div id="backlogThumbSlot" class="grid h-[76px] w-[58px] shrink-0 place-items-center overflow-hidden rounded-[5px] border border-mint/30 bg-[#090d14] shadow-md">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" class="h-9 w-9" aria-hidden="true">
+                <path d="M 40 23 L 60 11 L 80 23 L 60 18 Z" fill="#F2D388"/>
+                <path d="M 40 97 L 60 109 L 80 97 L 60 102 Z" fill="#F2D388"/>
+                <path d="M 14 32 L 35 32 L 39 41 L 17 41 L 17 55.5 L 38 55.5 L 42.5 60 L 38 64.5 L 17 64.5 L 17 79 L 39 79 L 35 88 L 14 88 L 8 82 L 8 38 Z" fill="#E0F8C7"/>
+                <path d="M 42 32 L 53 32 L 60 47.7 L 67 32 L 78 32 L 65.5 60 L 78 88 L 67 88 L 60 72.3 L 53 88 L 42 88 L 54.5 60 Z" fill="#B7D894"/>
+                <path fill-rule="evenodd" d="M 84 32 L 106 32 L 112 38 L 112 58.5 L 106 64.5 L 93 64.5 L 93 88 L 84 88 Z M 93 41 L 100 41 L 103 44 L 103 52.5 L 100 55.5 L 93 55.5 Z" fill="#E0F8C7"/>
+              </svg>
+            </div>
+
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span id="backlogStatusChip" class="inline-flex items-center gap-1.5 rounded-[4px] border border-gold/40 bg-gold/12 px-2 py-0.5 font-display text-[10px] font-bold uppercase tracking-wider text-gold">
+                  <span class="h-1.5 w-1.5 rotate-45 bg-gold"></span>
+                  Catálogo Oficial
+                </span>
+              </div>
+              <div id="backlogCardTitle" class="mt-1 truncate font-display text-base font-bold text-white transition group-hover:text-mint-bright">
+                Catálogo &amp; Backlog de Stream
+              </div>
+              <div id="backlogCardMeta" class="mt-0.5 truncate text-xs text-slate-400">
+                Juegos completados con notas, YouTube y recomendaciones del chat
+              </div>
+            </div>
+
+            <span class="grid h-8 w-8 shrink-0 place-items-center rounded-[5px] border border-mint/25 bg-mint/10 text-mint-bright transition group-hover:border-gold/70 group-hover:bg-gold/15 group-hover:text-gold">
+              <span class="iconify ico ico-sm" data-icon="ph:arrow-right-bold"></span>
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <!-- SECTION DIVIDER -->
+      <div class="flex items-center gap-3 pt-2" aria-hidden="true">
+        <span class="font-display text-[11px] font-bold uppercase tracking-[0.16em] text-slate-500">Comunidad y Redes</span>
+        <div class="h-px flex-1 bg-gradient-to-r from-white/12 to-transparent"></div>
+      </div>
+
+      <!-- SOCIAL STACK (Rendered cleanly from SOCIAL_LINKS config below) -->
+      <div id="socialStack" class="space-y-2.5"></div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="mt-10 flex flex-col items-center gap-2 border-t border-mint/15 pt-5 text-center text-xs text-slate-500">
+      <div class="inline-flex items-center gap-2 text-slate-400">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" class="h-4 w-4 opacity-80" aria-hidden="true">
+          <path d="M 40 23 L 60 11 L 80 23 L 60 18 Z" fill="#F2D388"/>
+          <path d="M 40 97 L 60 109 L 80 97 L 60 102 Z" fill="#F2D388"/>
+          <path d="M 14 32 L 35 32 L 39 41 L 17 41 L 17 55.5 L 38 55.5 L 42.5 60 L 38 64.5 L 17 64.5 L 17 79 L 39 79 L 35 88 L 14 88 L 8 82 L 8 38 Z" fill="#E0F8C7"/>
+          <path d="M 42 32 L 53 32 L 60 47.7 L 67 32 L 78 32 L 65.5 60 L 78 88 L 67 88 L 60 72.3 L 53 88 L 42 88 L 54.5 60 Z" fill="#B7D894"/>
+          <path fill-rule="evenodd" d="M 84 32 L 106 32 L 112 38 L 112 58.5 L 106 64.5 L 93 64.5 L 93 88 L 84 88 Z M 93 41 L 100 41 L 103 44 L 103 52.5 L 100 55.5 L 93 55.5 Z" fill="#E0F8C7"/>
+        </svg>
+        <span class="font-display text-[11px] font-bold uppercase tracking-[0.14em]">ELXPAOLO</span>
+        <span>·</span>
+        <a href="https://backlog.elxpaolo.cl/" target="_blank" rel="noopener" class="text-mint/80 transition hover:text-mint-bright">backlog.elxpaolo.cl</a>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- TOAST -->
+  <div id="hubToast" role="status" aria-live="polite" class="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-md border border-mint/45 bg-[#101622]/96 px-4 py-2 font-display text-xs font-bold tracking-wide text-mint-bright opacity-0 shadow-2xl backdrop-blur-md transition duration-200"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // ============================================================
+      // CONFIGURACIÓN DE REDES (fácil de editar o agregar nuevas)
+      // ============================================================
+      const SOCIAL_LINKS = [
+        {
+          title: 'Discord Oficial',
+          handle: 'Únete a la comunidad · avisos de directo y charlas',
+          url: 'https://discord.gg/wrTtKHu',
+          icon: 'simple-icons:discord',
+          iconCls: 'text-[#7289da] bg-[#5865F2]/18 border-[#5865F2]/35',
+          hoverCls: 'hover:border-[#5865F2]/75 hover:bg-elevated/95'
+        },
+        {
+          title: 'TikTok',
+          handle: '@elxpaolo · Clips diarios y momentos del stream',
+          url: 'https://tiktok.com/@elxpaolo',
+          icon: 'simple-icons:tiktok',
+          iconCls: 'text-[#25F4EE] bg-[#25F4EE]/12 border-[#25F4EE]/30',
+          hoverCls: 'hover:border-[#25F4EE]/65 hover:bg-elevated/95'
+        },
+        {
+          title: 'Instagram',
+          handle: '@elxpaolo · Reels, historias y novedades del canal',
+          url: 'https://instagram.com/elxpaolo',
+          icon: 'simple-icons:instagram',
+          iconCls: 'text-[#f472b6] bg-[#f472b6]/15 border-[#f472b6]/35',
+          hoverCls: 'hover:border-[#f472b6]/70 hover:bg-elevated/95'
+        }
+      ];
+
+      const BACKLOG_RAW_GIST_URL = 'https://gist.githubusercontent.com/elxpaolo/49a5cf61aa5803c870ea1047271726ba/raw/elxpaolo-backlog.json';
+
+      const $ = (id) => document.getElementById(id);
+      const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = $('hubToast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('opacity-0', 'translate-y-4');
+        el.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.add('opacity-0', 'translate-y-4');
+          el.classList.remove('opacity-100', 'translate-y-0');
+        }, 2200);
+      }
+
+      // Render social stack
+      $('socialStack').innerHTML = SOCIAL_LINKS.map((item, idx) => `
+        <a href="${esc(item.url)}" target="_blank" rel="noopener" class="hub-card anim-rise group flex items-center gap-3.5 rounded-lg border border-white/10 bg-surface/90 p-3.5 shadow-md ${item.hoverCls}" style="animation-delay:${180 + idx * 55}ms">
+          <span class="grid h-11 w-11 shrink-0 place-items-center rounded-md border ${item.iconCls} transition group-hover:scale-105">
+            <span class="iconify ico" data-icon="${esc(item.icon)}"></span>
+          </span>
+          <div class="min-w-0 flex-1">
+            <div class="font-display text-[15px] font-bold tracking-wide text-white transition group-hover:text-mint-bright">${esc(item.title)}</div>
+            <div class="truncate text-xs text-slate-400">${esc(item.handle)}</div>
+          </div>
+          <span class="iconify ico ico-sm shrink-0 text-slate-500 transition group-hover:translate-x-0.5 group-hover:text-mint-bright" data-icon="ph:arrow-up-right-bold"></span>
+        </a>
+      `).join('');
+
+      // Share button (native mobile share sheet or clipboard copy)
+      $('btnShareHub').addEventListener('click', async () => {
+        const shareUrl = 'https://elxpaolo.cl/';
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: 'ELXPAOLO', text: 'Directos, YouTube y Catálogo de ELXPAOLO', url: shareUrl });
+            return;
+          } catch {}
+        }
+        try {
+          await navigator.clipboard.writeText(shareUrl);
+          showToast('✓ Enlace elxpaolo.cl copiado');
+        } catch {
+          showToast('elxpaolo.cl');
+        }
+      });
+
+      // Hydrate live Backlog Spotlight (1 lightweight fetch on open, graceful fallback)
+      async function hydrateBacklogPreview() {
+        try {
+          const r = await fetch(`${BACKLOG_RAW_GIST_URL}?cb=${Date.now()}`, { cache: 'no-store' });
+          if (!r.ok) return;
+          const payload = await r.json();
+          const items = Array.isArray(payload?.items) ? payload.items : [];
+          if (!items.length) return;
+
+          const playing = items.find((x) => x.status === 'playing');
+          const completed = items.filter((x) => x.status === 'completed');
+          const approved = items.filter((x) => x.status === 'approved');
+          const latestCompleted = [...completed].sort((a, b) => Date.parse(b.completedAt || 0) - Date.parse(a.completedAt || 0))[0];
+          const featured = playing || latestCompleted || approved[0];
+          if (!featured) return;
+
+          if (featured.coverUrl) {
+            $('backlogCardBg').style.backgroundImage = `url("${featured.coverUrl}")`;
+            $('backlogThumbSlot').innerHTML = `<img src="${esc(featured.coverUrl)}" alt="${esc(featured.name)}" class="h-full w-full object-cover">`;
+          }
+
+          if (playing) {
+            $('backlogStatusChip').className = 'inline-flex items-center gap-1.5 rounded-[4px] border border-mint/45 bg-mint/15 px-2 py-0.5 font-display text-[10px] font-bold uppercase tracking-wider text-mint-bright';
+            $('backlogStatusChip').innerHTML = '<span class="h-1.5 w-1.5 rotate-45 animate-pulse bg-mint-bright"></span> Jugando ahora';
+            $('backlogCardTitle').textContent = playing.name;
+          } else {
+            $('backlogCardTitle').textContent = 'Catálogo & Backlog de Stream';
+          }
+
+          const parts = [];
+          if (completed.length) parts.push(`${completed.length} completados`);
+          if (approved.length) parts.push(`${approved.length} en backlog`);
+          parts.push('ver en backlog.elxpaolo.cl');
+          $('backlogCardMeta').textContent = parts.join(' · ');
+        } catch {
+          // Graceful static fallback already rendered
+        }
+      }
+
+      hydrateBacklogPreview();
+    })();
+  </script>
+</body>
+</html>

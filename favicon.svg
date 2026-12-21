@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="ELXPAOLO Favicon">
+  <title>ELXPAOLO Favicon</title>
+  <rect x="2" y="2" width="124" height="124" rx="26" fill="#090D14" stroke="#36415A" stroke-width="4"/>
+  <g transform="translate(10,10) scale(0.9)">
+  <!-- Galones de horizonte Aionios -->
+  <path d="M 40 23 L 60 11 L 80 23 L 60 18 Z" fill="#F2D388"/>
+  <path d="M 40 97 L 60 109 L 80 97 L 60 102 Z" fill="#F2D388"/>
+  <!-- Letra E tallada paralela a la X -->
+  <path d="M 14 32 L 35 32 L 39 41 L 17 41 L 17 55.5 L 38 55.5 L 42.5 60 L 38 64.5 L 17 64.5 L 17 79 L 39 79 L 35 88 L 14 88 L 8 82 L 8 38 Z" fill="#E0F8C7"/>
+  <!-- Letra X central -->
+  <path d="M 42 32 L 53 32 L 60 47.7 L 67 32 L 78 32 L 65.5 60 L 78 88 L 67 88 L 60 72.3 L 53 88 L 42 88 L 54.5 60 Z" fill="#B7D894"/>
+  <!-- Letra P angular a 45 grados -->
+  <path fill-rule="evenodd" d="M 84 32 L 106 32 L 112 38 L 112 58.5 L 106 64.5 L 93 64.5 L 93 88 L 84 88 Z M 93 41 L 100 41 L 103 44 L 103 52.5 L 100 55.5 L 93 55.5 Z" fill="#E0F8C7"/>
+  </g>
+</svg>
