@@ -280,33 +280,164 @@
       transform: translateY(0) scale(1);
     }
 
-    /* Pulso Aionios — subtle infinite logo animation */
+    /* ============================================================
+       MORPHING HEADER LOGO: SOLO EXP PULSE -> [RED SOCIAL] ELXPAOLO
+       ============================================================ */
+    .hero-logo-stage {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 58px;
+    }
+    @media (min-width: 640px) {
+      .hero-logo-stage { height: 66px; }
+    }
+
+    .logo-mark-slot {
+      position: relative;
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+    @media (min-width: 640px) {
+      .logo-mark-slot { width: 64px; height: 64px; }
+    }
+
+    .mark-layer {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      transform: scale(0.68) rotate(-8deg);
+      filter: blur(4px);
+      transition:
+        opacity 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.38s ease;
+      pointer-events: none;
+    }
+    .mark-layer.is-active {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+      filter: blur(0);
+    }
+
+    .mark-exp-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .mark-social-svg {
+      width: 40px;
+      height: 40px;
+    }
+    @media (min-width: 640px) {
+      .mark-social-svg { width: 44px; height: 44px; }
+    }
+
     .exp-part {
       transform-box: fill-box;
       transform-origin: center;
     }
-    @keyframes idleTop {
-      0%, 100% { transform: translateY(0px); }
-      50%      { transform: translateY(-3px); }
+    @keyframes logoPulseX {
+      0%   { transform: scale(0.88); filter: brightness(1); }
+      40%  { transform: scale(1.18); filter: brightness(1.75) drop-shadow(0 0 14px rgba(183, 216, 148, 0.95)); }
+      100% { transform: scale(1); filter: brightness(1) drop-shadow(0 0 6px rgba(183, 216, 148, 0.35)); }
     }
-    @keyframes idleBot {
-      0%, 100% { transform: translateY(0px); }
-      50%      { transform: translateY(3px); }
+    @keyframes logoPulseTop {
+      0%   { transform: translateY(0); }
+      40%  { transform: translateY(-6px) scale(1.12); filter: drop-shadow(0 0 10px rgba(242, 211, 136, 0.9)); }
+      100% { transform: translateY(0); filter: drop-shadow(0 0 3px rgba(242, 211, 136, 0.4)); }
     }
-    @keyframes idleXGlow {
-      0%, 100% { filter: drop-shadow(0 0 0px rgba(183, 216, 148, 0)); }
-      50%      { filter: drop-shadow(0 0 8px rgba(183, 216, 148, 0.55)); }
+    @keyframes logoPulseBot {
+      0%   { transform: translateY(0); }
+      40%  { transform: translateY(6px) scale(1.12); filter: drop-shadow(0 0 10px rgba(242, 211, 136, 0.9)); }
+      100% { transform: translateY(0); filter: drop-shadow(0 0 3px rgba(242, 211, 136, 0.4)); }
     }
-    @keyframes idleSheen {
-      0%, 62%  { transform: translateX(-140px) skewX(-24deg); opacity: 0; }
-      72%      { opacity: 0.45; }
-      92%      { transform: translateX(520px) skewX(-24deg); opacity: 0; }
-      100%     { transform: translateX(520px) skewX(-24deg); opacity: 0; }
+    @keyframes logoPulseWave {
+      0%   { opacity: 0.92; transform: scale(0.28) rotate(45deg); stroke-width: 4; }
+      100% { opacity: 0; transform: scale(1.55) rotate(45deg); stroke-width: 0.4; }
     }
-    .anim-idle .part-top  { animation: idleTop 4.2s ease-in-out infinite; }
-    .anim-idle .part-bot  { animation: idleBot 4.2s ease-in-out infinite; }
-    .anim-idle .part-x    { animation: idleXGlow 4.2s ease-in-out infinite; }
-    .anim-idle .fx-sheen  { animation: idleSheen 4.6s ease-in-out infinite; }
+    .mark-layer.is-pulsing .part-x    { animation: logoPulseX 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .mark-layer.is-pulsing .part-top  { animation: logoPulseTop 0.82s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards; }
+    .mark-layer.is-pulsing .part-bot  { animation: logoPulseBot 0.82s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards; }
+    .mark-layer.is-pulsing .mark-wave { transform-box: fill-box; transform-origin: center; animation: logoPulseWave 0.85s ease-out forwards; }
+
+    /* Expandable ELXPAOLO Wordmark Slot */
+    .logo-word-slot {
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      max-width: 280px;
+      margin-left: 12px;
+      opacity: 1;
+      transform: translateX(0);
+      transition:
+        max-width 0.56s cubic-bezier(0.22, 1, 0.36, 1),
+        margin-left 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.38s ease,
+        transform 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hero-logo-stage.is-solo .logo-word-slot {
+      max-width: 0;
+      margin-left: 0;
+      opacity: 0;
+      transform: translateX(-14px);
+    }
+
+    .hero-wordmark-svg {
+      height: 29px;
+      width: auto;
+      flex-shrink: 0;
+      overflow: visible;
+      transition: filter 0.42s ease;
+    }
+    @media (min-width: 640px) {
+      .hero-wordmark-svg { height: 34px; }
+    }
+
+    .hero-wordmark-svg .wm-letter,
+    .hero-wordmark-svg .wm-x {
+      transition: fill 0.42s ease;
+    }
+
+    /* Official EXP Colors */
+    .hero-logo-stage.theme-exp .wm-letter { fill: #E0F8C7; }
+    .hero-logo-stage.theme-exp .wm-x      { fill: #B7D894; }
+    .hero-logo-stage.theme-exp .hero-wordmark-svg { filter: drop-shadow(0 0 10px rgba(183, 216, 148, 0.24)); }
+
+    /* YouTube Corporate Red */
+    .hero-logo-stage.theme-youtube .wm-letter { fill: #FF3B3B; }
+    .hero-logo-stage.theme-youtube .wm-x      { fill: #FF8585; }
+    .hero-logo-stage.theme-youtube .hero-wordmark-svg { filter: drop-shadow(0 0 14px rgba(255, 56, 56, 0.45)); }
+    .hero-logo-stage.theme-youtube .mark-yt { filter: drop-shadow(0 0 14px rgba(255, 56, 56, 0.55)); }
+
+    /* Twitch Corporate Purple */
+    .hero-logo-stage.theme-twitch .wm-letter { fill: #B482FF; }
+    .hero-logo-stage.theme-twitch .wm-x      { fill: #E2CCFF; }
+    .hero-logo-stage.theme-twitch .hero-wordmark-svg { filter: drop-shadow(0 0 14px rgba(169, 112, 255, 0.5)); }
+    .hero-logo-stage.theme-twitch .mark-tw { filter: drop-shadow(0 0 14px rgba(169, 112, 255, 0.55)); }
+
+    /* Instagram Corporate Gradient */
+    .hero-logo-stage.theme-instagram .wm-letter { fill: url(#wmIgGrad); }
+    .hero-logo-stage.theme-instagram .wm-x      { fill: url(#wmIgGrad); }
+    .hero-logo-stage.theme-instagram .hero-wordmark-svg { filter: drop-shadow(0 0 13px rgba(214, 41, 118, 0.42)); }
+    .hero-logo-stage.theme-instagram .mark-ig { filter: drop-shadow(0 0 13px rgba(214, 41, 118, 0.48)); }
+
+    /* TikTok Corporate Cyan + Crimson Split */
+    .hero-logo-stage.theme-tiktok .wm-letter { fill: #FFFFFF; }
+    .hero-logo-stage.theme-tiktok .wm-x      { fill: #25F4EE; }
+    .hero-logo-stage.theme-tiktok .hero-wordmark-svg {
+      filter: drop-shadow(-1.8px 0 0 #25F4EE) drop-shadow(1.8px 0 0 #FE2C55) drop-shadow(0 0 12px rgba(37, 244, 238, 0.35));
+    }
+    .hero-logo-stage.theme-tiktok .mark-tt { filter: drop-shadow(0 0 12px rgba(37, 244, 238, 0.42)); }
+
+    #heroDiamond {
+      transition: background-color 0.42s ease, box-shadow 0.42s ease;
+    }
 
     .hub-card {
       position: relative;
@@ -319,10 +450,7 @@
     @media (prefers-reduced-motion: reduce) {
       #introStage { display: none !important; }
       .reveal-item { opacity: 1 !important; transform: none !important; transition: none !important; }
-      .anim-idle .part-top,
-      .anim-idle .part-bot,
-      .anim-idle .part-x,
-      .anim-idle .fx-sheen { animation: none !important; }
+      .hero-logo-stage.is-solo .logo-word-slot { max-width: 280px !important; margin-left: 12px !important; opacity: 1 !important; transform: none !important; }
     }
   </style>
 
@@ -432,56 +560,97 @@
        ============================================================ -->
   <div class="mx-auto flex w-full max-w-[680px] flex-1 flex-col justify-center px-4 pb-8 pt-9 sm:px-6 sm:pt-12">
 
-    <!-- PROFILE HERO (UNIFIED HORIZONTAL LOGO EXP ELXPAOLO) -->
+    <!-- PROFILE HERO (MORPHING LOGO: SOLO EXP PULSE -> SOCIAL ICON + COLORED ELXPAOLO) -->
     <header class="reveal-item mb-8 flex flex-col items-center text-center" style="transition-delay:60ms">
       <h1 class="mb-3.5 flex items-center justify-center">
         <span class="sr-only">ELXPAOLO</span>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 464 120" class="anim-idle h-12 w-auto max-w-full sm:h-14" role="img" aria-label="ELXPAOLO">
-          <defs>
-            <linearGradient id="hubSheen" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-              <stop offset="50%" stop-color="#ffffff" stop-opacity="0.75"/>
-              <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-            </linearGradient>
-            <clipPath id="hubClip">
-              <g transform="translate(8,0)">
-                <path d="M 40 23 L 60 11 L 80 23 L 60 18 Z"/>
-                <path d="M 40 97 L 60 109 L 80 97 L 60 102 Z"/>
-                <path d="M 14 32 L 35 32 L 39 41 L 17 41 L 17 55.5 L 38 55.5 L 42.5 60 L 38 64.5 L 17 64.5 L 17 79 L 39 79 L 35 88 L 14 88 L 8 82 L 8 38 Z"/>
-                <path d="M 42 32 L 53 32 L 60 47.7 L 67 32 L 78 32 L 65.5 60 L 78 88 L 67 88 L 60 72.3 L 53 88 L 42 88 L 54.5 60 Z"/>
-                <path fill-rule="evenodd" d="M 84 32 L 106 32 L 112 38 L 112 58.5 L 106 64.5 L 93 64.5 L 93 88 L 84 88 Z M 93 41 L 100 41 L 103 44 L 103 52.5 L 100 55.5 L 93 55.5 Z"/>
+        <div id="heroLogoStage" class="hero-logo-stage theme-exp" role="img" aria-label="ELXPAOLO">
+          <!-- Left Morphing Icon Slot: EXP Monogram <-> Social Icons -->
+          <div class="logo-mark-slot">
+            <!-- Official Monogram EXP -->
+            <div class="mark-layer is-active" data-mark="exp">
+              <svg class="mark-exp-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" aria-hidden="true">
+                <rect class="mark-wave" x="38" y="38" width="64" height="64" fill="none" stroke="#F2D388" opacity="0"/>
+                <g transform="translate(10,10)">
+                  <path class="exp-part part-top" d="M 40 23 L 60 11 L 80 23 L 60 18 Z" fill="#F2D388"/>
+                  <path class="exp-part part-bot" d="M 40 97 L 60 109 L 80 97 L 60 102 Z" fill="#F2D388"/>
+                  <path class="exp-part part-e" d="M 14 32 L 35 32 L 39 41 L 17 41 L 17 55.5 L 38 55.5 L 42.5 60 L 38 64.5 L 17 64.5 L 17 79 L 39 79 L 35 88 L 14 88 L 8 82 L 8 38 Z" fill="#E0F8C7"/>
+                  <path class="exp-part part-x" d="M 42 32 L 53 32 L 60 47.7 L 67 32 L 78 32 L 65.5 60 L 78 88 L 67 88 L 60 72.3 L 53 88 L 42 88 L 54.5 60 Z" fill="#B7D894"/>
+                  <path class="exp-part part-p" fill-rule="evenodd" d="M 84 32 L 106 32 L 112 38 L 112 58.5 L 106 64.5 L 93 64.5 L 93 88 L 84 88 Z M 93 41 L 100 41 L 103 44 L 103 52.5 L 100 55.5 L 93 55.5 Z" fill="#E0F8C7"/>
+                </g>
+              </svg>
+            </div>
+
+            <!-- YouTube Icon -->
+            <div class="mark-layer mark-yt" data-mark="youtube">
+              <svg class="mark-social-svg" viewBox="0 0 24 24" fill="#FF3B3B" aria-hidden="true">
+                <path d="M23.5 6.2a3.01 3.01 0 0 0-2.12-2.13C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.52A3.01 3.01 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3.01 3.01 0 0 0 2.12 2.13c1.88.52 9.38.52 9.38.52s7.5 0 9.38-.52a3.01 3.01 0 0 0 2.12-2.13A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.57V8.43L15.82 12 9.6 15.57z"/>
+              </svg>
+            </div>
+
+            <!-- Twitch Icon -->
+            <div class="mark-layer mark-tw" data-mark="twitch">
+              <svg class="mark-social-svg" viewBox="0 0 24 24" fill="#B482FF" aria-hidden="true">
+                <path d="M4.265 3 3 6.236v13.223h4.502V21l2.531.001 2.392-2.542h3.656L21 13.541V3H4.265zm15.047 9.7-2.813 2.813h-4.502l-2.391 2.391v-2.391H5.813V4.688h13.499V12.7zm-2.813-5.203v4.922h-1.688V7.497h1.688zm-4.502 0v4.922h-1.688V7.497h1.688z"/>
+              </svg>
+            </div>
+
+            <!-- Instagram Icon -->
+            <div class="mark-layer mark-ig" data-mark="instagram">
+              <svg class="mark-social-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <defs>
+                  <linearGradient id="logoIgIconGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#FEDA75"/>
+                    <stop offset="30%" stop-color="#FA7E1E"/>
+                    <stop offset="68%" stop-color="#D62976"/>
+                    <stop offset="100%" stop-color="#962FBF"/>
+                  </linearGradient>
+                </defs>
+                <path fill="url(#logoIgIconGrad)" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/>
+              </svg>
+            </div>
+
+            <!-- TikTok Icon -->
+            <div class="mark-layer mark-tt" data-mark="tiktok">
+              <svg class="mark-social-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#25F4EE" transform="translate(-0.8,-0.5)" d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.87a8.16 8.16 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-1-.3z"/>
+                <path fill="#FE2C55" transform="translate(0.8,0.5)" d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.87a8.16 8.16 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-1-.3z"/>
+                <path fill="#FFFFFF" d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.87a8.16 8.16 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-1-.3z"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Right Wordmark Slot: Official ELXPAOLO vector wordmark dynamically tinted per network -->
+          <div class="logo-word-slot">
+            <svg class="hero-wordmark-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 52" aria-hidden="true">
+              <defs>
+                <linearGradient id="wmIgGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#FEDA75"/>
+                  <stop offset="32%" stop-color="#FA7E1E"/>
+                  <stop offset="68%" stop-color="#E1306C"/>
+                  <stop offset="100%" stop-color="#B355FF"/>
+                </linearGradient>
+              </defs>
+              <g transform="translate(2,2)">
+                <path class="wm-letter" d="M 6 0 L 30 0 L 30 8 L 8 8 L 8 20 L 27 20 L 27 28 L 8 28 L 8 40 L 30 40 L 30 48 L 6 48 L 0 42 L 0 6 Z"/>
+                <path class="wm-letter" transform="translate(39,0)" d="M 0 0 L 8 0 L 8 40 L 28 40 L 28 48 L 6 48 L 0 42 Z"/>
+                <path class="wm-x" transform="translate(74,0)" d="M 0 0 L 9.5 0 L 17 15 L 24.5 0 L 34 0 L 22 24 L 34 48 L 24.5 48 L 17 33 L 9.5 48 L 0 48 L 12 24 Z"/>
+                <path class="wm-letter" transform="translate(118,0)" fill-rule="evenodd" d="M 0 0 L 24 0 L 30 6 L 30 23 L 24 29 L 8 29 L 8 48 L 0 48 Z M 8 8 L 20 8 L 22 10 L 22 19 L 20 21 L 8 21 Z"/>
+                <path class="wm-letter" transform="translate(155,0)" fill-rule="evenodd" d="M 7 0 L 25 0 L 32 7 L 32 48 L 24 48 L 24 31 L 8 31 L 8 48 L 0 48 L 0 7 Z M 10 8 L 22 8 L 24 10 L 24 23 L 8 23 L 8 10 Z"/>
+                <path class="wm-letter" transform="translate(196,0)" fill-rule="evenodd" d="M 7 0 L 25 0 L 32 7 L 32 41 L 25 48 L 7 48 L 0 41 L 0 7 Z M 10 8 L 22 8 L 24 10 L 24 38 L 22 40 L 10 40 L 8 38 L 8 10 Z"/>
+                <path class="wm-letter" transform="translate(237,0)" d="M 0 0 L 8 0 L 8 40 L 28 40 L 28 48 L 6 48 L 0 42 Z"/>
+                <path class="wm-letter" transform="translate(273,0)" fill-rule="evenodd" d="M 7 0 L 25 0 L 32 7 L 32 41 L 25 48 L 7 48 L 0 41 L 0 7 Z M 10 8 L 22 8 L 24 10 L 24 38 L 22 40 L 10 40 L 8 38 L 8 10 Z"/>
               </g>
-              <rect x="144" y="34" width="312" height="52"/>
-            </clipPath>
-          </defs>
-          <g transform="translate(8,0)">
-            <path class="exp-part part-top" d="M 40 23 L 60 11 L 80 23 L 60 18 Z" fill="#F2D388"/>
-            <path class="exp-part part-bot" d="M 40 97 L 60 109 L 80 97 L 60 102 Z" fill="#F2D388"/>
-            <path class="exp-part part-e" d="M 14 32 L 35 32 L 39 41 L 17 41 L 17 55.5 L 38 55.5 L 42.5 60 L 38 64.5 L 17 64.5 L 17 79 L 39 79 L 35 88 L 14 88 L 8 82 L 8 38 Z" fill="#E0F8C7"/>
-            <path class="exp-part part-x" d="M 42 32 L 53 32 L 60 47.7 L 67 32 L 78 32 L 65.5 60 L 78 88 L 67 88 L 60 72.3 L 53 88 L 42 88 L 54.5 60 Z" fill="#B7D894"/>
-            <path class="exp-part part-p" fill-rule="evenodd" d="M 84 32 L 106 32 L 112 38 L 112 58.5 L 106 64.5 L 93 64.5 L 93 88 L 84 88 Z M 93 41 L 100 41 L 103 44 L 103 52.5 L 100 55.5 L 93 55.5 Z" fill="#E0F8C7"/>
-          </g>
-          <g transform="translate(144,36)">
-            <path d="M 6 0 L 30 0 L 30 8 L 8 8 L 8 20 L 27 20 L 27 28 L 8 28 L 8 40 L 30 40 L 30 48 L 6 48 L 0 42 L 0 6 Z" fill="#E0F8C7"/>
-            <path transform="translate(39,0)" d="M 0 0 L 8 0 L 8 40 L 28 40 L 28 48 L 6 48 L 0 42 Z" fill="#E0F8C7"/>
-            <path transform="translate(74,0)" d="M 0 0 L 9.5 0 L 17 15 L 24.5 0 L 34 0 L 22 24 L 34 48 L 24.5 48 L 17 33 L 9.5 48 L 0 48 L 12 24 Z" fill="#B7D894"/>
-            <path transform="translate(118,0)" fill-rule="evenodd" d="M 0 0 L 24 0 L 30 6 L 30 23 L 24 29 L 8 29 L 8 48 L 0 48 Z M 8 8 L 20 8 L 22 10 L 22 19 L 20 21 L 8 21 Z" fill="#E0F8C7"/>
-            <path transform="translate(155,0)" fill-rule="evenodd" d="M 7 0 L 25 0 L 32 7 L 32 48 L 24 48 L 24 31 L 8 31 L 8 48 L 0 48 L 0 7 Z M 10 8 L 22 8 L 24 10 L 24 23 L 8 23 L 8 10 Z" fill="#E0F8C7"/>
-            <path transform="translate(196,0)" fill-rule="evenodd" d="M 7 0 L 25 0 L 32 7 L 32 41 L 25 48 L 7 48 L 0 41 L 0 7 Z M 10 8 L 22 8 L 24 10 L 24 38 L 22 40 L 10 40 L 8 38 L 8 10 Z" fill="#E0F8C7"/>
-            <path transform="translate(237,0)" d="M 0 0 L 8 0 L 8 40 L 28 40 L 28 48 L 6 48 L 0 42 Z" fill="#E0F8C7"/>
-            <path transform="translate(273,0)" fill-rule="evenodd" d="M 7 0 L 25 0 L 32 7 L 32 41 L 25 48 L 7 48 L 0 41 L 0 7 Z M 10 8 L 22 8 L 24 10 L 24 38 L 22 40 L 10 40 L 8 38 L 8 10 Z" fill="#E0F8C7"/>
-          </g>
-          <g clip-path="url(#hubClip)">
-            <rect class="fx-sheen" x="0" y="0" width="44" height="120" fill="url(#hubSheen)" pointer-events="none"/>
-          </g>
-        </svg>
+            </svg>
+          </div>
+        </div>
       </h1>
 
       <!-- Aionios Diamond Ornament -->
       <div class="mb-3.5 flex items-center justify-center gap-2" aria-hidden="true">
         <span class="h-px w-9 bg-gradient-to-l from-gold/60 to-transparent"></span>
         <span class="h-1.5 w-1.5 rotate-45 border border-mint/70"></span>
-        <span class="h-1.5 w-1.5 rotate-45 bg-gold"></span>
+        <span id="heroDiamond" class="h-1.5 w-1.5 rotate-45 bg-gold"></span>
         <span class="h-1.5 w-1.5 rotate-45 border border-mint/70"></span>
         <span class="h-px w-9 bg-gradient-to-r from-gold/60 to-transparent"></span>
       </div>
@@ -749,6 +918,69 @@
         }
         document.body.style.overflow = '';
         document.body.classList.add('hub-revealed');
+        startHeroLogoLoop();
+      }
+
+      // ============================================================
+      // HERO LOGO MORPH DIRECTOR:
+      // Solo EXP (pulso) -> [Red Social] + ELXPAOLO (color corporativo)
+      // ============================================================
+      let logoLoopStarted = false;
+      function startHeroLogoLoop() {
+        if (logoLoopStarted) return;
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const stage = $('heroLogoStage');
+        if (!stage || reduced) return;
+        logoLoopStarted = true;
+
+        const diamond = $('heroDiamond');
+        const marks = Array.from(stage.querySelectorAll('[data-mark]'));
+        const expMark = stage.querySelector('[data-mark="exp"]');
+        const THEMES = ['theme-exp', 'theme-youtube', 'theme-twitch', 'theme-instagram', 'theme-tiktok'];
+
+        const SEQUENCE = [
+          { solo: true,  mark: 'exp',       theme: 'theme-exp',       diamond: '#F2D388', glow: 'rgba(242,211,136,0.75)', pulse: true,  ms: 1550 },
+          { solo: false, mark: 'youtube',   theme: 'theme-youtube',   diamond: '#FF3B3B', glow: 'rgba(255,59,59,0.8)',    pulse: false, ms: 2800 },
+          { solo: true,  mark: 'exp',       theme: 'theme-exp',       diamond: '#F2D388', glow: 'rgba(242,211,136,0.75)', pulse: true,  ms: 1350 },
+          { solo: false, mark: 'twitch',    theme: 'theme-twitch',    diamond: '#B482FF', glow: 'rgba(169,112,255,0.85)', pulse: false, ms: 2800 },
+          { solo: true,  mark: 'exp',       theme: 'theme-exp',       diamond: '#F2D388', glow: 'rgba(242,211,136,0.75)', pulse: true,  ms: 1350 },
+          { solo: false, mark: 'instagram', theme: 'theme-instagram', diamond: '#E1306C', glow: 'rgba(225,48,108,0.8)',   pulse: false, ms: 2800 },
+          { solo: true,  mark: 'exp',       theme: 'theme-exp',       diamond: '#F2D388', glow: 'rgba(242,211,136,0.75)', pulse: true,  ms: 1350 },
+          { solo: false, mark: 'tiktok',    theme: 'theme-tiktok',    diamond: '#25F4EE', glow: 'rgba(37,244,238,0.8)',   pulse: false, ms: 2800 },
+          { solo: false, mark: 'exp',       theme: 'theme-exp',       diamond: '#F2D388', glow: 'rgba(242,211,136,0.7)',  pulse: false, ms: 3400 }
+        ];
+
+        let step = 0;
+
+        function applyStep() {
+          const s = SEQUENCE[step % SEQUENCE.length];
+          step = (step + 1) % SEQUENCE.length;
+
+          stage.classList.toggle('is-solo', Boolean(s.solo));
+          THEMES.forEach((cls) => stage.classList.toggle(cls, cls === s.theme));
+          marks.forEach((el) => {
+            el.classList.toggle('is-active', el.dataset.mark === s.mark);
+          });
+
+          if (diamond) {
+            diamond.style.backgroundColor = s.diamond;
+            diamond.style.boxShadow = `0 0 10px ${s.glow}`;
+          }
+
+          if (expMark) {
+            expMark.classList.remove('is-pulsing');
+            if (s.pulse) {
+              void expMark.offsetWidth;
+              expMark.classList.add('is-pulsing');
+            }
+          }
+
+          setTimeout(applyStep, s.ms);
+        }
+
+        // Start cleanly on solo EXP pulsing right after intro reveals the page
+        stage.classList.add('is-solo');
+        setTimeout(applyStep, 220);
       }
 
       function playLevelUpIntro() {
