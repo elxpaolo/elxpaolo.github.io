@@ -452,9 +452,10 @@
 
       <!-- ============================================================
            1. FEATURED LIVE MAGAZINE BLOG CARD (BLOG.ELXPAOLO.CL)
-           Unified translucent frosted-glass hero matching blog.elxpaolo.cl
+           Auto-hidden while 0 posts are published; appears automatically
+           showing the latest post cover as soon as the 1st post goes live.
            ============================================================ -->
-      <section class="reveal-item relative pb-1 sm:pb-6" style="transition-delay:140ms">
+      <section id="blogSpotlightSection" hidden class="reveal-item relative pb-1 sm:pb-6" style="transition-delay:140ms">
         <a id="blogHeroLink" href="https://blog.elxpaolo.cl/" target="_blank" rel="noopener" class="group block text-inherit no-underline">
           <div class="aionios-frame relative overflow-hidden rounded-2xl border border-mint/25 bg-surface shadow-2xl transition duration-300 group-hover:border-gold/65">
             <div class="relative aspect-[16/9] w-full overflow-hidden bg-ink sm:aspect-[21/10]">
@@ -613,7 +614,7 @@
         <span class="font-display font-semibold uppercase tracking-wider text-slate-300">ELXPAOLO</span>
       </div>
       <div class="flex flex-wrap items-center gap-4 font-display uppercase tracking-wider">
-        <a href="https://blog.elxpaolo.cl/" target="_blank" rel="noopener" class="transition hover:text-mint-bright">Blog</a>
+        <a id="footerBlogLink" hidden href="https://blog.elxpaolo.cl/" target="_blank" rel="noopener" class="transition hover:text-mint-bright">Blog</a>
         <a href="https://backlog.elxpaolo.cl/" target="_blank" rel="noopener" class="transition hover:text-mint-bright">Backlog</a>
         <a href="https://discord.gg/wrTtKHu" target="_blank" rel="noopener" class="transition hover:text-mint-bright">Discord</a>
       </div>
@@ -774,13 +775,19 @@
       });
 
       // Hydrate live Blog Spotlight from blog.elxpaolo.cl/latest.json
+      // Stays hidden when 0 posts are published; reveals automatically on 1st post!
       async function hydrateBlogSpotlight() {
         try {
           const r = await fetch(`${BLOG_LATEST_URL}?cb=${Date.now()}`, { cache: 'no-store' });
           if (!r.ok) return;
           const data = await r.json();
           const post = data?.featured || data?.latest?.[0];
-          if (!post) return;
+          if (!data?.totalPublished || !post) return;
+
+          const section = $('blogSpotlightSection');
+          const footerLink = $('footerBlogLink');
+          if (section) section.hidden = false;
+          if (footerLink) footerLink.hidden = false;
 
           if (post.coverUrl) {
             const img = $('blogCoverImg');
