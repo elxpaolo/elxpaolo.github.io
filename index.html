@@ -496,9 +496,6 @@
 </head>
 <body class="page-atmosphere min-h-screen flex flex-col text-slate-100 selection:bg-mint/30 selection:text-mint-bright">
 
-  <!-- ============================================================
-       FULLSCREEN CINEMATIC INTRO: SOLO LOGO EXP → LEVEL UP! → APERTURA
-       ============================================================ -->
   <div id="introStage" role="presentation" title="Toca para saltar la intro">
     <div class="intro-gate intro-gate-top"></div>
     <div class="intro-gate intro-gate-bot"></div>
@@ -556,19 +553,13 @@
     </span>
   </div>
 
-  <!-- ============================================================
-       MAIN REVEALED EDITORIAL PORTAL (UNIFIED WITH BLOG.ELXPAOLO.CL)
-       ============================================================ -->
   <div class="mx-auto flex w-full max-w-[680px] flex-1 flex-col justify-center px-4 pb-8 pt-9 sm:px-6 sm:pt-12">
 
-    <!-- PROFILE HERO (MORPHING LOGO: SOLO EXP PULSE -> SOCIAL ICON + COLORED ELXPAOLO) -->
     <header class="reveal-item mb-8 flex flex-col items-center text-center" style="transition-delay:60ms">
       <h1 class="mb-3.5 flex items-center justify-center">
         <span class="sr-only">ELXPAOLO</span>
         <div id="heroLogoStage" class="hero-logo-stage theme-exp" role="img" aria-label="ELXPAOLO">
-          <!-- Left Morphing Icon Slot: EXP Monogram <-> Social Icons -->
           <div class="logo-mark-slot">
-            <!-- Official Monogram EXP -->
             <div class="mark-layer is-active" data-mark="exp">
               <svg class="mark-exp-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" aria-hidden="true">
                 <rect class="mark-wave" x="38" y="38" width="64" height="64" fill="none" stroke="#F2D388" opacity="0"/>
@@ -582,21 +573,18 @@
               </svg>
             </div>
 
-            <!-- YouTube Icon -->
             <div class="mark-layer mark-yt" data-mark="youtube">
               <svg class="mark-social-svg" viewBox="0 0 24 24" fill="#FF3B3B" aria-hidden="true">
                 <path d="M23.5 6.2a3.01 3.01 0 0 0-2.12-2.13C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.52A3.01 3.01 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3.01 3.01 0 0 0 2.12 2.13c1.88.52 9.38.52 9.38.52s7.5 0 9.38-.52a3.01 3.01 0 0 0 2.12-2.13A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.57V8.43L15.82 12 9.6 15.57z"/>
               </svg>
             </div>
 
-            <!-- Twitch Icon -->
             <div class="mark-layer mark-tw" data-mark="twitch">
               <svg class="mark-social-svg" viewBox="0 0 24 24" fill="#B482FF" aria-hidden="true">
                 <path d="M4.265 3 3 6.236v13.223h4.502V21l2.531.001 2.392-2.542h3.656L21 13.541V3H4.265zm15.047 9.7-2.813 2.813h-4.502l-2.391 2.391v-2.391H5.813V4.688h13.499V12.7zm-2.813-5.203v4.922h-1.688V7.497h1.688zm-4.502 0v4.922h-1.688V7.497h1.688z"/>
               </svg>
             </div>
 
-            <!-- Instagram Icon -->
             <div class="mark-layer mark-ig" data-mark="instagram">
               <svg class="mark-social-svg" viewBox="0 0 24 24" aria-hidden="true">
                 <defs>
@@ -611,7 +599,6 @@
               </svg>
             </div>
 
-            <!-- TikTok Icon -->
             <div class="mark-layer mark-tt" data-mark="tiktok">
               <svg class="mark-social-svg" viewBox="0 0 24 24" aria-hidden="true">
                 <path fill="#25F4EE" transform="translate(-0.8,-0.5)" d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.87a8.16 8.16 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-1-.3z"/>
@@ -621,7 +608,6 @@
             </div>
           </div>
 
-          <!-- Right Wordmark Slot: Official ELXPAOLO vector wordmark dynamically tinted per network -->
           <div class="logo-word-slot">
             <svg class="hero-wordmark-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 52" aria-hidden="true">
               <defs>
@@ -647,7 +633,6 @@
         </div>
       </h1>
 
-      <!-- Aionios Diamond Ornament -->
       <div class="mb-3.5 flex items-center justify-center gap-2" aria-hidden="true">
         <span class="h-px w-9 bg-gradient-to-l from-gold/60 to-transparent"></span>
         <span class="h-1.5 w-1.5 rotate-45 border border-mint/70"></span>
@@ -661,19 +646,12 @@
       </p>
     </header>
 
-    <!-- MAIN CONTENT STACK -->
     <main class="flex-1 space-y-5">
 
-      <!-- ============================================================
-           1. FEATURED LIVE MAGAZINE BLOG CARD (BLOG.ELXPAOLO.CL)
-           Auto-hidden while 0 posts are published; appears automatically
-           showing the latest post cover as soon as the 1st post goes live.
-           ============================================================ -->
       <section id="blogSpotlightSection" hidden class="reveal-item relative pb-1 sm:pb-6" style="transition-delay:140ms">
         <a id="blogHeroLink" href="https://blog.elxpaolo.cl/" target="_blank" rel="noopener" class="group block text-inherit no-underline">
           <div class="aionios-frame relative overflow-hidden rounded-2xl border border-mint/25 bg-surface shadow-2xl transition duration-300 group-hover:border-gold/65">
             <div class="relative aspect-[16/9] w-full overflow-hidden bg-ink sm:aspect-[21/10]">
-              <!-- Dynamic Cover (hydrated live from blog.elxpaolo.cl/latest.json) -->
               <div class="h-full w-full transition duration-500 group-hover:scale-[1.03]">
                 <div id="blogCoverFallback" class="relative flex h-full w-full items-center justify-center bg-gradient-to-br from-slatebrand via-surface to-ink">
                   <div class="pointer-events-none absolute inset-0 opacity-40" style="background-image: radial-gradient(circle at 22% 30%, rgba(183,216,148,0.28), transparent 55%), radial-gradient(circle at 82% 72%, rgba(242,211,136,0.22), transparent 50%);"></div>
@@ -688,10 +666,8 @@
                 <img id="blogCoverImg" src="" alt="Blog de ELXPAOLO" hidden class="h-full w-full object-cover">
               </div>
 
-              <!-- Soft Cinema Vignette -->
               <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/60 via-ink/10 to-ink/15"></div>
 
-              <!-- Top-Left Official Portal Pill -->
               <div class="absolute left-3.5 top-3 z-10 flex items-center gap-1.5 sm:left-4 sm:top-3.5">
                 <span class="inline-flex items-center gap-1.5 rounded-md border border-gold/50 bg-ink/65 px-2.5 py-1 font-display text-[10.5px] font-bold uppercase tracking-[0.14em] text-gold backdrop-blur-md">
                   <span class="h-1.5 w-1.5 rotate-45 bg-gold"></span>
@@ -699,7 +675,6 @@
                 </span>
               </div>
 
-              <!-- Bottom-Left Category / Tags Pills -->
               <div id="blogHeroPills" class="absolute bottom-8 left-3.5 z-10 flex max-w-[85%] flex-wrap items-center gap-1.5 sm:bottom-4 sm:left-4 sm:max-w-[38%]">
                 <span class="inline-flex items-center gap-1 rounded-md border border-mint/45 bg-mint/18 px-2 py-0.5 font-display text-[10.5px] font-bold uppercase tracking-wider text-mint-bright backdrop-blur-md">
                   <span class="iconify ico ico-xs" data-icon="ph:article-duotone"></span>
@@ -709,7 +684,6 @@
             </div>
           </div>
 
-          <!-- Overlapping Translucent Frosted-Glass Title Card -->
           <div class="exp-glass-card relative z-20 mx-2.5 -mt-6 rounded-xl border border-white/20 p-4 transition duration-300 group-hover:border-gold/70 sm:absolute sm:bottom-0 sm:right-4 sm:mx-0 sm:mt-0 sm:w-[60%] sm:p-5">
             <div class="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-mint/60 via-gold/65 to-transparent"></div>
             <h2 id="blogCardTitle" class="line-clamp-2 font-display text-lg font-bold leading-snug text-white [text-shadow:0_1px_12px_rgba(9,13,20,0.85)] transition group-hover:text-mint-bright sm:text-xl">
@@ -731,9 +705,6 @@
         </a>
       </section>
 
-      <!-- ============================================================
-           2. PRIMARY 2-COLUMN HERO PLATFORMS (TWITCH + YOUTUBE)
-           ============================================================ -->
       <div class="reveal-item grid grid-cols-2 gap-3" style="transition-delay:210ms">
         <a href="https://twitch.tv/elXpaolo" target="_blank" rel="noopener" class="hub-card exp-glass-card group relative flex flex-col justify-between gap-3 overflow-hidden rounded-xl border border-twitch/40 p-4 hover:border-twitch hover:shadow-[0_14px_30px_-8px_rgba(169,112,255,0.35)]">
           <div class="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-twitch/75 via-twitch/35 to-transparent"></div>
@@ -764,9 +735,6 @@
         </a>
       </div>
 
-      <!-- ============================================================
-           3. FEATURED LIVE BACKLOG CARD (BACKLOG.ELXPAOLO.CL)
-           ============================================================ -->
       <a href="https://backlog.elxpaolo.cl/" target="_blank" rel="noopener" class="hub-card aionios-frame exp-glass-card reveal-item group block rounded-xl border border-mint/30 hover:border-gold/75 hover:shadow-[0_18px_36px_-10px_rgba(183,216,148,0.22)]" style="transition-delay:280ms">
         <div class="relative overflow-hidden rounded-[11px] p-4">
           <div class="pointer-events-none absolute inset-x-4 top-0 z-10 h-px bg-gradient-to-r from-mint/55 via-gold/55 to-transparent"></div>
@@ -806,21 +774,18 @@
         </div>
       </a>
 
-      <!-- SECTION DIVIDER -->
       <div class="reveal-item flex items-center gap-3 pt-1" style="transition-delay:330ms" aria-hidden="true">
         <span class="h-1.5 w-1.5 rotate-45 bg-gold/80"></span>
         <span class="font-display text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">Comunidad y Redes</span>
         <div class="h-px flex-1 bg-gradient-to-r from-white/12 to-transparent"></div>
       </div>
 
-      <!-- SOCIAL STACK -->
       <div id="socialStack" class="grid grid-cols-1 gap-2.5 sm:grid-cols-3"></div>
 
     </main>
 
   </div>
 
-  <!-- MINIMAL AIONIOS FOOTER (Unified 1:1 with blog.elxpaolo.cl) -->
   <footer class="reveal-item mt-8 border-t border-white/10 bg-ink/70" style="transition-delay:480ms">
     <div class="mx-auto flex max-w-[680px] flex-col items-center justify-between gap-3 px-4 py-6 text-xs text-slate-400 sm:flex-row sm:px-6">
       <div class="flex items-center gap-2">
