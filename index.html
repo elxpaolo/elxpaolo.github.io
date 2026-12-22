@@ -675,7 +675,7 @@
                 </span>
               </div>
 
-              <div id="blogHeroPills" class="absolute bottom-8 left-3.5 z-10 flex max-w-[85%] flex-wrap items-center gap-1.5 sm:bottom-4 sm:left-4 sm:max-w-[38%]">
+              <div id="blogHeroPills" class="absolute bottom-8 left-3.5 z-10 flex max-w-[85%] flex-wrap items-center gap-1.5 sm:bottom-4 sm:left-4 sm:right-[calc(60%+1.75rem)] sm:max-w-none">
                 <span class="inline-flex items-center gap-1 rounded-md border border-mint/45 bg-mint/18 px-2 py-0.5 font-display text-[10.5px] font-bold uppercase tracking-wider text-mint-bright backdrop-blur-md">
                   <span class="iconify ico ico-xs" data-icon="ph:article-duotone"></span>
                   <span>blog.elxpaolo.cl</span>
@@ -1064,16 +1064,11 @@
           $('blogCardCta').textContent = data.totalPublished > 1 ? `Ir al blog (${data.totalPublished})` : 'Leer en el blog';
 
           const catMeta = CAT_STYLES[post.category] || CAT_STYLES['video-resena'];
-          const pillsHtml = [
-            `<span class="inline-flex items-center gap-1 rounded-md border px-2 py-0.5 font-display text-[10.5px] font-bold uppercase tracking-wider backdrop-blur-md ${catMeta.cls}">
-              <span class="iconify ico ico-xs" data-icon="${catMeta.icon}"></span>
-              <span>${esc(post.categoryLabel || 'Blog')}</span>
-            </span>`,
-            ...(post.tags || []).slice(0, 2).map(
-              (t) => `<span class="rounded-md border border-white/15 bg-ink/65 px-2 py-0.5 text-[10.5px] font-medium text-slate-100 backdrop-blur-md">${esc(t)}</span>`
-            )
-          ].join('');
-          $('blogHeroPills').innerHTML = pillsHtml;
+          $('blogHeroPills').innerHTML = `
+            <span class="inline-flex max-w-full items-center gap-1 rounded-md border px-2.5 py-1 font-display text-[10.5px] font-bold uppercase tracking-wider backdrop-blur-md ${catMeta.cls}">
+              <span class="iconify ico ico-xs shrink-0" data-icon="${catMeta.icon}"></span>
+              <span class="truncate">${esc(post.categoryLabel || 'Blog')}</span>
+            </span>`;
 
           const metaParts = [];
           if (post.rating) {
